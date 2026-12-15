@@ -2,8 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src https://api.coingecko.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Black Vault</title>
+<meta name="description" content="Read-only. Never touches your coins. A private, open-source wealth tracker built for the Monero community: crypto, gold, stocks and property in one number, and the Freedom clock. No account. No KYC. No servers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Black Vault · Wealth in freedom. Hidden in black.">
+<meta property="og:description" content="Read-only. Never touches your coins. A private, open-source wealth tracker built for the Monero community: crypto, gold, stocks and property in one number, and the Freedom clock. No account. No KYC. No servers.">
+<meta property="og:image" content="https://cryptopasok-crypto.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Black Vault · Wealth in freedom. Hidden in black.">
+<meta name="twitter:description" content="Read-only. Never touches your coins. A private, open-source wealth tracker built for the Monero community: crypto, gold, stocks and property in one number, and the Freedom clock. No account. No KYC. No servers.">
+<meta name="twitter:image" content="https://cryptopasok-crypto.github.io/og.jpg">
+
 <meta name="claude:search" content="Ένα crypto portfolio tracker σαν το CoinGecko Portfolio, σε glassy μαύρο με πορτοκαλί λεπτομέρειες. Προσθέτεις coins με ποσότητα και τιμή αγοράς και βλέπεις live τιμές, PnL, κατανομή, στόχο, σενάρια τιμής και ιστορικό αξίας. Wealth in freedom, hidden in black. Παρακολουθεί όλη την περιουσία: crypto, cash, σπίτια, οικόπεδα, οχήματα και εισοδήματα με πρόβλεψη. Έχει milestones προς τον στόχο, κρυπτογράφηση vault με φράση πρόσβασης, local-only αποθήκευση, κρυπτογραφημένο backup, πλάνο DCA με backtest, ξεχωριστό layer για cash σε ευρώ ή δολάρια, πολλαπλά portfolios και privacy mode που κρύβει τα ποσά. Crypto wallet viewer, portfolio tracker, holdings dashboard.">
 <meta name="theme-color" content="#070707">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,7 +49,6 @@ pre,.scroll{overflow-x:auto}
 </style>
 </head>
 <body>
-
 <style>
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:6px}
 .brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
@@ -54,20 +66,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px}
 .tab{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:transparent;cursor:pointer}
 .tab.on{background:color-mix(in srgb,var(--au) 18%,transparent);border-color:color-mix(in srgb,var(--au) 60%,transparent);color:var(--ink)}
-</style>
-<div class="band" style="padding-bottom:0">
-  <header class="top">
-    <div class="brand" style="align-items:center"><span class="bvlogo" aria-hidden="true" style="width:38px;height:38px;display:inline-block;flex:none"></span><b class="serif">Black Vault</b><span class="tg"><span class="tgd">Wealth in freedom. Hidden in black.</span><span class="tgl">Wealth, measured in freedom. Seen only by you.</span></span></div>
-    <span class="live" id="live"><i class="dot"></i>Φόρτωση…</span>
-    <button class="btn" data-a="lang" id="langBtn" title="Language">ΕΛ</button>
-    <button class="btn" data-a="lock" id="lockBtn" hidden data-t>Κλείδωμα</button>
-    <button class="btn" data-a="priv" id="privBtn" title="Privacy mode (H)">Απόκρυψη ποσών</button>
-    <button class="btn au" data-a="add" data-t>+ Προσθήκη</button>
-  </header>
-  <nav class="tabs" id="tabs"></nav>
-</div>
-
-<style>
+</style><style>
 .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:14px}
 .hb{padding:clamp(20px,3vw,34px)}
 .pname{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -95,19 +94,11 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 .sw{width:10px;height:10px;border-radius:3px;flex:none}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.alloc{grid-template-columns:minmax(0,1fr);justify-items:center}.leg{width:100%}}
-</style>
-<div class="band" style="padding-top:0;padding-bottom:0">
-  <section class="hero" id="hero"></section>
-</div>
-
-<style>
+</style><style>
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
 .st{padding:16px 18px}.st small{display:block;color:var(--mu);font-size:13px}.st b{font-size:22px;font-weight:600;white-space:nowrap}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<div class="band" style="padding-top:0;padding-bottom:0"><section class="stats" id="stats"></section></div>
-
-<style>
+</style><style>
 .sec{margin-top:16px;padding:18px}
 .sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.sh h3{margin-right:auto}
 table{width:100%;border-collapse:collapse;min-width:860px;font-size:15px}
@@ -119,43 +110,20 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--pn2)}
 .coin small{color:var(--mu);text-transform:uppercase;margin-left:4px}
 .ib{width:36px;height:36px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);cursor:pointer}
 .empty{text-align:center;padding:40px 10px}
-</style>
-<style>
+</style><style>
 .cash{display:grid;gap:8px}
 .cr{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--pn2);border:1px solid var(--ln)}
 .cr b{font-weight:600;white-space:nowrap}.cr span{white-space:nowrap}
 .cf{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 90px auto;gap:8px;margin-top:10px}
 @media(max-width:600px){.cf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cr{grid-template-columns:minmax(0,1fr) auto}.cr .mu{display:none}}
-</style>
-<div class="band" style="padding-top:0;padding-bottom:0">
-  <section class="card sec">
-    <div class="sh"><h3 data-t>Cash · μετρητά</h3><span class="mu" style="font-size:13px" id="ctot"></span></div>
-    <div class="cash" id="cash"></div>
-    <form class="cf" id="cform"><input id="cl" class="in" data-tp="π.χ. Μετρητά σπίτι, Revolut" placeholder="π.χ. Μετρητά σπίτι, Revolut" aria-label="Περιγραφή"><input id="ca" class="in" type="number" inputmode="decimal" step="any" min="0" data-tp="Ποσό" placeholder="Ποσό" aria-label="Ποσό"><select id="cc" class="in" aria-label="Νόμισμα"><option>EUR</option><option>USD</option></select><button class="btn au" type="submit">+ Cash</button></form>
-  </section>
-</div>
-<style>
+</style><style>
 .ar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--pn2);border:1px solid var(--ln);margin-bottom:8px;cursor:pointer}
 .ar:hover{border-color:var(--au)}.ai{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--au) 18%,transparent);color:var(--au)}
 .ar b{white-space:nowrap;font-weight:600}.ar small{display:block;color:var(--mu);font-size:12px}
 .kf [data-k]{display:none}.kf[data-kind=home] [data-k~=home],.kf[data-kind=land] [data-k~=land],.kf[data-kind=vehicle] [data-k~=vehicle],.kf[data-kind=other] [data-k~=other]{display:grid}
 .seg4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:600px){.ar{grid-template-columns:auto minmax(0,1fr) auto}.ar .mu2{display:none}.seg4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<div class="band" style="padding-top:0;padding-bottom:0">
-  <section class="card sec">
-    <div class="sh"><h3 data-t>Ακίνητα & assets</h3><span class="mu" style="font-size:13px" id="atot"></span><button class="btn au" data-a="newasset" data-t>+ Asset</button></div>
-    <div id="assets"></div>
-  </section>
-</div>
-<div class="band" style="padding-top:0;padding-bottom:0">
-  <section class="card sec">
-    <div class="sh"><h3 data-t>Θέσεις</h3><span class="mu" style="font-size:13px" id="cnt"></span></div>
-    <div class="scroll" id="tbl"></div>
-  </section>
-</div>
-
-<style>
+</style><style>
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
 .fig{position:relative;min-height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .f{display:grid;gap:6px;margin-bottom:12px}.f label{font-size:13px;color:var(--mu)}
@@ -163,36 +131,13 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--pn2)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips .btn{min-height:36px;padding:0 12px}
 .big{font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.1}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<div class="band" style="padding-top:0">
-  <div class="two">
-    <section class="card sec">
-      <h3 data-t>Σενάριο Προέδρου</h3>
-      <p class="mu" style="margin:0 0 12px;font-size:14px" data-t>Αν ένα coin πάει σε τιμή-στόχο, πόσο αξίζει το portfolio και πόσο κοντά είσαι στον στόχο;</p>
-      <div id="sim"></div>
-    </section>
-    <section class="card sec">
-      <div class="sh"><h3 data-t>Ιστορικό αξίας</h3><span class="mu" style="font-size:13px" data-t>Ένα σημείο τη μέρα, κάθε φορά που ανοίγεις τη σελίδα</span></div>
-      <div class="fig"><svg id="hist"></svg></div>
-    </section>
-  </div>
-  <style>
+</style><style>
   .dg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
   .pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border-radius:12px;background:var(--pn2);border:1px solid var(--ln);margin-bottom:8px}
   .pl b{font-weight:600}.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--au) 20%,transparent);color:var(--au);margin-left:6px}
   .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.kv div{padding:10px 12px;border-radius:12px;background:var(--pn2);border:1px solid var(--ln)}.kv small{display:block;font-size:12px;color:var(--mu)}.kv b{font-size:18px;font-weight:600;white-space:nowrap}
   @media(max-width:860px){.dg{grid-template-columns:minmax(0,1fr)}}
-  </style>
-  <div class="dg">
-    <section class="card sec"><div class="sh"><h3 data-t>Πλάνο DCA</h3><button class="btn au" data-a="newdca" data-t>+ Νέο πλάνο</button></div><div id="dca"></div></section>
-    <section class="card sec"><h3 data-t>DCA backtest</h3><p class="mu" style="margin:0 0 12px;font-size:14px" data-t>Αν επένδυες σταθερά το ίδιο ποσό στο παρελθόν, τι θα είχες σήμερα;</p><div id="bt"></div></section>
-  </div>
-  <style>.pj td,.pj th{padding:8px 6px}.pj{min-width:520px}</style>
-  <div class="dg">
-    <section class="card sec"><div class="sh"><h3 data-t>Εισοδήματα</h3><span class="mu" style="font-size:13px" id="itot"></span></div><div id="inc"></div></section>
-    <section class="card sec"><h3 data-t>Πρόβλεψη περιουσίας</h3><p class="mu" style="margin:0 0 12px;font-size:14px" data-t>Πού θα είσαι σε 1, 2, 5 και 10 χρόνια αν αποταμιεύεις ή επενδύεις μέρος του εισοδήματός σου.</p><div id="proj"></div></section>
-  </div>
-  <style>
+  </style><style>.pj td,.pj th{padding:8px 6px}.pj{min-width:520px}</style><style>
   .sx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .sx>div{padding:14px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln)}
   .sx h4{margin:0 0 4px;font-size:15px}.sx p{margin:0 0 10px;font-size:13px;color:var(--mu)}
@@ -200,12 +145,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--pn2)}
   @media(max-width:900px){.sx{grid-template-columns:minmax(0,1fr)}}
   .lk{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:light-dark(rgba(245,245,244,.82),rgba(5,5,5,.86));-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
   .lk.on{display:grid}.lk .md{text-align:center}
-  </style>
-  <section class="card sec" style="margin-top:16px">
-    <div class="sh"><h3 data-t>Privacy & ασφάλεια</h3><span class="mu" style="font-size:13px" data-t>Τα δεδομένα σου, όχι δικά μας.</span></div>
-    <div class="sx" id="secp"></div>
-  </section>
-<style>
+  </style><style>
 .dn2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .dn2>div{padding:16px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
 .dq{width:112px;height:112px;border-radius:10px;background:#fff;padding:6px;box-sizing:border-box;display:grid;place-items:center}
@@ -213,29 +153,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--pn2)}
 .dq.em{background:var(--pn);border:1px dashed var(--ln);color:var(--mu);font-size:11px;text-align:center;padding:8px}
 .da{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all;color:var(--mu);margin:6px 0 10px}
 @media(max-width:900px){.dn2{grid-template-columns:minmax(0,1fr)}}
-</style>
-  <section class="card sec" style="margin-top:16px" id="donate">
-    <div class="sh"><h3 data-t>Στήριξε το Black Vault</h3><span class="mu" style="font-size:13px" data-t>Ανοιχτός κώδικας · δωρεάν για πάντα</span></div>
-    <p class="mu" style="margin:0 0 14px;font-size:14px" data-t>Χωρίς διαφημίσεις, χωρίς tracking, χωρίς συνδρομές. Το Black Vault συνεχίζει χάρη σε όσους το στηρίζουν.</p>
-    <div class="dn2">
-      <div><div class="dq" id="dqx"></div><div><div style="display:flex;gap:8px;align-items:center"><svg width="28" height="28" style="flex:none;display:block" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><circle cx="16" cy="16" r="16" fill="#F60"/><path fill="#FFF" fill-rule="nonzero" d="M15.97 5.235c5.985 0 10.825 4.84 10.825 10.824a11.07 11.07 0 01-.558 3.432h-3.226v-9.094l-7.04 7.04-7.04-7.04v9.094H5.704a11.07 11.07 0 01-.557-3.432c0-5.984 4.84-10.824 10.824-10.824zM14.358 19.02L16 20.635l1.613-1.614 3.051-3.08v5.72h4.547a10.806 10.806 0 01-9.24 5.192c-3.902 0-7.334-2.082-9.24-5.192h4.546v-5.72l3.08 3.08z"/></g></svg><b>Monero (XMR)</b></div><p class="da" id="dax"></p><button class="btn au" type="button" id="dcx" data-t>Αντιγραφή διεύθυνσης</button></div></div>
-      <div><div class="dq" id="dqb"></div><div><div style="display:flex;gap:8px;align-items:center"><svg width="28" height="28" style="flex:none;display:block" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" fill-rule="nonzero" d="M23.189 14.02c.314-2.096-1.283-3.223-3.465-3.975l.708-2.84-1.728-.43-.69 2.765c-.454-.114-.92-.22-1.385-.326l.695-2.783L15.596 6l-.708 2.839c-.376-.086-.746-.17-1.104-.26l.002-.009-2.384-.595-.46 1.846s1.283.294 1.256.312c.7.175.826.638.805 1.006l-.806 3.235c.048.012.11.03.18.057l-.183-.045-1.13 4.532c-.086.212-.303.531-.793.41.018.025-1.256-.313-1.256-.313l-.858 1.978 2.25.561c.418.105.828.215 1.231.318l-.715 2.872 1.727.43.708-2.84c.472.127.93.245 1.378.357l-.706 2.828 1.728.43.715-2.866c2.948.558 5.164.333 6.097-2.333.752-2.146-.037-3.385-1.588-4.192 1.13-.26 1.98-1.003 2.207-2.538zm-3.95 5.538c-.533 2.147-4.148.986-5.32.695l.95-3.805c1.172.293 4.929.872 4.37 3.11zm.535-5.569c-.487 1.953-3.495.96-4.47.717l.86-3.45c.975.243 4.118.696 3.61 2.733z"/></g></svg><b>Bitcoin (BTC)</b></div><p class="da" id="dab"></p><button class="btn" type="button" id="dcb" data-t>Αντιγραφή διεύθυνσης</button></div></div>
-    </div>
-    <p class="mu" style="margin:12px 0 0;font-size:12px" data-t>Οι δωρεές σε Monero είναι ιδιωτικές από προεπιλογή.</p>
-  </section>
-    <div class="lk" id="lk"><form class="md" id="lkf">
-    <div style="display:flex;justify-content:center;margin-bottom:6px"><span class="bvlogo" aria-hidden="true" style="width:96px;height:96px;display:inline-block;flex:none"></span></div><b class="serif" style="font-size:34px">Black Vault</b>
-    <p class="tg" style="margin:4px 0 0;font-size:15px;color:var(--au);font-weight:600"><span class="tgd">Wealth in freedom. Hidden in black.</span><span class="tgl">Wealth, measured in freedom. Seen only by you.</span></p>
-    <p class="mu" data-t>Το vault είναι κλειδωμένο και κρυπτογραφημένο. Βάλε τη φράση σου για να το ανοίξεις.</p>
-    <input id="lkp" class="in" type="password" autocomplete="current-password" data-tp="Φράση πρόσβασης" placeholder="Φράση πρόσβασης" aria-label="Passphrase">
-    <p class="dn" id="lke" style="min-height:22px;font-size:14px;margin:8px 0"></p>
-    <button class="btn au" type="submit" style="width:100%;justify-content:center" data-t>Ξεκλείδωμα</button>
-    <button class="lnk" type="button" data-a="wipe" id="wipeBtn" data-t>Ξέχασα τη φράση · διαγραφή vault</button>
-  </form></div>
-  <p class="mu" style="font-size:12px;margin-top:18px" data-t>Τιμές από τον CoinGecko connector σου. Τα δεδομένα σου είναι ιδιωτικά, κανείς άλλος δεν τα βλέπει. Δεν αποτελεί επενδυτική συμβουλή.</p>
-</div>
-
-<style>
+</style><style>
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:6vh 14px;z-index:9;overflow:auto}
 .ov.on{display:flex}
 .md{width:min(520px,100%);padding:22px;border-radius:20px;background:light-dark(rgba(255,255,255,.8),rgba(20,20,20,.72))}
@@ -249,14 +167,276 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--pn2)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .tx{width:100%;min-width:0;font-size:14px}.tx td,.tx th{padding:8px 4px}
 </style>
+<div class="app">
+<nav class="tb" aria-label="Sections"><div class="tbbrand"><span class="bvlogo" aria-hidden="true"></span><b>Black Vault</b></div><button class="tbb on" data-go="home" aria-label="Αρχική"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t>Αρχική</span></button><button class="tbb" data-go="assets" aria-label="Περιουσία"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 17.5 10 5 10-5" opacity=".55"/></svg><span data-t>Περιουσία</span></button><button class="tbb" data-go="freedom" aria-label="Ελευθερία"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><span data-t>Ελευθερία</span></button><button class="tbb" data-go="settings" aria-label="Ρυθμίσεις"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span data-t>Ρυθμίσεις</span></button></nav>
+<header class="top">
+  <div class="brand"><span class="bvlogo" aria-hidden="true"></span><b class="serif">Black Vault</b></div>
+  <span class="xchip" id="xchip" hidden></span>
+  <span class="live" id="live"><i class="dot"></i>Φόρτωση…</span>
+  <button class="icb" data-a="priv" id="privBtn" title="Privacy mode (H)" aria-label="Hide amounts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  <button class="icb" data-a="lock" id="lockBtn" hidden title="Lock" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+  <button class="btn au addb" data-a="add" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-t>Προσθήκη</span></button>
+</header>
+<main class="main">
+  <section class="view on" data-view="home">
+    <nav class="tabs" id="tabs"></nav>
+    <section class="hero" id="hero"></section>
+    <div id="nudge"></div>
+    <div id="fmini"></div>
+    <section class="stats" id="stats"></section>
+    <section class="card sec">
+      <div class="sh"><h3 data-t>Ιστορικό αξίας</h3><span class="mu" style="font-size:13px" data-t>Ένα σημείο τη μέρα, κάθε φορά που ανοίγεις τη σελίδα</span></div>
+      <div class="fig"><svg id="hist"></svg></div>
+    </section>
+  </section>
+  <section class="view" data-view="assets">
+    <div class="vh"><h2 class="serif" data-t>Περιουσία</h2><p class="mu" data-t>Crypto, μετρητά, χρυσός, μετοχές, ακίνητα. Όλα σε ένα νούμερο.</p></div>
+    <section class="card sec">
+    <div class="sh"><h3 data-t>Θέσεις</h3><span class="mu" style="font-size:13px" id="cnt"></span></div>
+    <div class="scroll" id="tbl"></div>
+  </section>
+    <section class="card sec">
+    <div class="sh"><h3 data-t>Cash · μετρητά</h3><span class="mu" style="font-size:13px" id="ctot"></span></div>
+    <div class="cash" id="cash"></div>
+    <form class="cf" id="cform"><input id="cl" class="in" data-tp="π.χ. Μετρητά σπίτι, Revolut" placeholder="π.χ. Μετρητά σπίτι, Revolut" aria-label="Περιγραφή"><input id="ca" class="in" type="number" inputmode="decimal" step="any" min="0" data-tp="Ποσό" placeholder="Ποσό" aria-label="Ποσό"><select id="cc" class="in" aria-label="Νόμισμα"><option>EUR</option><option>USD</option></select><button class="btn au" type="submit">+ Cash</button></form>
+  </section>
+    <section class="card sec">
+    <div class="sh"><h3 data-t>Ακίνητα & assets</h3><span class="mu" style="font-size:13px" id="atot"></span><button class="btn au" data-a="newasset" data-t>+ Asset</button></div>
+    <div id="assets"></div>
+  </section>
+  </section>
+  <section class="view" data-view="freedom">
+    <div class="vh"><h2 class="serif" data-t>Ελευθερία</h2><p class="mu" data-t>Ο πλούτος μετριέται σε χρόνο, όχι σε fiat.</p></div>
+    <div id="freedom"></div>
+    <div id="wproj"></div>
+    <div class="cols"><section class="card sec"><div class="sh"><h3 data-t>Εισοδήματα</h3><span class="mu" style="font-size:13px" id="itot"></span></div><div id="inc"></div></section><section class="card sec"><h3 data-t>Πρόβλεψη περιουσίας</h3><p class="mu" style="margin:0 0 12px;font-size:14px" data-t>Πού θα είσαι σε 1, 2, 5 και 10 χρόνια αν αποταμιεύεις ή επενδύεις μέρος του εισοδήματός σου.</p><div id="proj"></div></section></div>
+    <section class="card sec">
+      <h3 data-t>Σενάριο τιμής</h3>
+      <p class="mu" style="margin:0 0 12px;font-size:14px" data-t>Αν ένα coin πάει σε τιμή-στόχο, πόσο αξίζει το portfolio και πόσο κοντά είσαι στον στόχο;</p>
+      <div id="sim"></div>
+    </section>
+    <div class="cols"><section class="card sec"><div class="sh"><h3 data-t>Πλάνο DCA</h3><button class="btn au" data-a="newdca" data-t>+ Νέο πλάνο</button></div><div id="dca"></div></section><section class="card sec"><h3 data-t>DCA backtest</h3><p class="mu" style="margin:0 0 12px;font-size:14px" data-t>Αν επένδυες σταθερά το ίδιο ποσό στο παρελθόν, τι θα είχες σήμερα;</p><div id="bt"></div></section></div>
+  </section>
+  <section class="view" data-view="settings">
+    <div class="vh"><h2 class="serif" data-t>Ρυθμίσεις</h2><p class="mu" data-t>Τα δεδομένα σου, όχι δικά μας.</p></div>
+    <section class="card sec">
+      <div class="sh"><h3 data-t>Γενικά</h3></div>
+      <div class="setrow"><div><b data-t>Γλώσσα</b><small data-t>Ελληνικά ή English</small></div><button class="btn" data-a="lang" id="langBtn" title="Language">ΕΛ</button></div>
+      <div class="setrow"><div><b data-t>Απόκρυψη ποσών</b><small data-t>Κρύβει όλα τα ποσά από την οθόνη. Συντόμευση: H</small></div><button class="btn" data-go-priv data-t>Εναλλαγή</button></div>
+    </section>
+    <section class="card sec about">
+      <span class="xbadge" data-xb></span>
+      <h3 class="serif" style="font-size:24px;margin:12px 0 6px" data-t>Read-only.</h3>
+      <p class="mu" style="margin:0 0 10px" data-t>Δεν μπορεί να στείλει, να λάβει ή να μετακινήσει χρήματα. Δεν υπάρχει κώδικας γι' αυτό.</p>
+      <p style="margin:0;font-weight:600" data-t>Χωρίς λογαριασμό. Χωρίς KYC. Χωρίς servers.</p>
+      <p class="mu" style="margin:10px 0 0;font-size:13px"><span data-t>Ανοιχτός κώδικας · AGPL-3.0</span> · v0.1 beta</p>
+      <p class="mu" style="margin:8px 0 0;font-size:13px">Built by <b style="color:var(--ink)">CryptoPASOK</b>. <span data-t>Bitcoiner και υποστηρικτής του Monero. Δύο κοινότητες, ένας αγώνας: οικονομική ιδιωτικότητα.</span></p>
+      <div class="chips" style="margin-top:14px"><a class="btn" href="https://github.com/cryptopasok-crypto/black-vault" target="_blank" rel="noopener noreferrer" data-t>Κώδικας στο GitHub</a><a class="btn" href="https://github.com/cryptopasok-crypto/black-vault/issues" target="_blank" rel="noopener noreferrer" data-t>Αναφορά bug</a></div>
+    </section>
+    <section class="card sec">
+    <div class="sh"><h3 data-t>Privacy & ασφάλεια</h3><span class="mu" style="font-size:13px" data-t>Τα δεδομένα σου, όχι δικά μας.</span></div>
+    <div class="sx" id="secp"></div>
+  </section>
+    <section class="card sec" id="donate">
+    <div class="sh"><h3 data-t>Στήριξε το Black Vault</h3><span class="mu" style="font-size:13px" data-t>Ανοιχτός κώδικας · δωρεάν για πάντα</span></div>
+    <p class="mu" style="margin:0 0 14px;font-size:14px" data-t>Χωρίς διαφημίσεις, χωρίς tracking, χωρίς συνδρομές. Το Black Vault συνεχίζει χάρη σε όσους το στηρίζουν.</p>
+    <div class="dn2">
+      <div><div class="dq" id="dqx"></div><div><div style="display:flex;gap:8px;align-items:center"><svg width="28" height="28" style="flex:none;display:block" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><circle cx="16" cy="16" r="16" fill="#F60"/><path fill="#FFF" fill-rule="nonzero" d="M15.97 5.235c5.985 0 10.825 4.84 10.825 10.824a11.07 11.07 0 01-.558 3.432h-3.226v-9.094l-7.04 7.04-7.04-7.04v9.094H5.704a11.07 11.07 0 01-.557-3.432c0-5.984 4.84-10.824 10.824-10.824zM14.358 19.02L16 20.635l1.613-1.614 3.051-3.08v5.72h4.547a10.806 10.806 0 01-9.24 5.192c-3.902 0-7.334-2.082-9.24-5.192h4.546v-5.72l3.08 3.08z"/></g></svg><b>Monero (XMR)</b></div><p class="da" id="dax"></p><button class="btn au" type="button" id="dcx" data-t>Αντιγραφή διεύθυνσης</button></div></div>
+      <div><div class="dq" id="dqb"></div><div><div style="display:flex;gap:8px;align-items:center"><svg width="28" height="28" style="flex:none;display:block" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" fill-rule="nonzero" d="M23.189 14.02c.314-2.096-1.283-3.223-3.465-3.975l.708-2.84-1.728-.43-.69 2.765c-.454-.114-.92-.22-1.385-.326l.695-2.783L15.596 6l-.708 2.839c-.376-.086-.746-.17-1.104-.26l.002-.009-2.384-.595-.46 1.846s1.283.294 1.256.312c.7.175.826.638.805 1.006l-.806 3.235c.048.012.11.03.18.057l-.183-.045-1.13 4.532c-.086.212-.303.531-.793.41.018.025-1.256-.313-1.256-.313l-.858 1.978 2.25.561c.418.105.828.215 1.231.318l-.715 2.872 1.727.43.708-2.84c.472.127.93.245 1.378.357l-.706 2.828 1.728.43.715-2.866c2.948.558 5.164.333 6.097-2.333.752-2.146-.037-3.385-1.588-4.192 1.13-.26 1.98-1.003 2.207-2.538zm-3.95 5.538c-.533 2.147-4.148.986-5.32.695l.95-3.805c1.172.293 4.929.872 4.37 3.11zm.535-5.569c-.487 1.953-3.495.96-4.47.717l.86-3.45c.975.243 4.118.696 3.61 2.733z"/></g></svg><b>Bitcoin (BTC)</b></div><p class="da" id="dab"></p><button class="btn" type="button" id="dcb" data-t>Αντιγραφή διεύθυνσης</button></div></div>
+    </div>
+    <p class="mu" style="margin:12px 0 0;font-size:12px" data-t>Οι δωρεές σε Monero είναι ιδιωτικές από προεπιλογή.</p>
+  </section>
+    <p class="mu foot" data-t>Τιμές από το CoinGecko. Τα δεδομένα σου μένουν μόνο σε αυτή τη συσκευή. Δεν αποτελεί επενδυτική συμβουλή.</p>
+  </section>
+</main>
+</div>
+<div class="lk" id="lk"><form class="md" id="lkf">
+    <div style="display:flex;justify-content:center;margin-bottom:6px"><span class="bvlogo" aria-hidden="true" style="width:96px;height:96px;display:inline-block;flex:none"></span></div><b class="serif" style="font-size:34px">Black Vault</b>
+    <p class="tg" style="margin:4px 0 0;font-size:15px;color:var(--au);font-weight:600"><span class="tgd">Wealth in freedom. Hidden in black.</span><span class="tgl">Wealth, measured in freedom. Seen only by you.</span></p>
+    <p class="mu" data-t>Το vault είναι κλειδωμένο και κρυπτογραφημένο. Βάλε τη φράση σου για να το ανοίξεις.</p>
+    <input id="lkp" class="in" type="password" autocomplete="current-password" data-tp="Φράση πρόσβασης" placeholder="Φράση πρόσβασης" aria-label="Passphrase">
+    <p class="dn" id="lke" style="min-height:22px;font-size:14px;margin:8px 0"></p>
+    <button class="btn au" type="submit" style="width:100%;justify-content:center" data-t>Ξεκλείδωμα</button>
+    <button class="lnk" type="button" data-a="wipe" id="wipeBtn" data-t>Ξέχασα τη φράση · διαγραφή vault</button>
+  </form></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
+<style>
+/* ===== Black Vault app shell v2: mobile first, glass like the website ===== */
+:root{color-scheme:dark;--bg:light-dark(#f3f2f0,#050505);--g1:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.085));--g2:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.02));--gl:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12));--pn2:light-dark(rgba(0,0,0,.035),rgba(255,255,255,.05));--ln:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.09));--sb:light-dark(rgba(255,255,255,.78),rgba(12,12,12,.72))}
+body{background:radial-gradient(900px 700px at 85% -12%,rgba(255,106,19,.2),transparent 70%),radial-gradient(700px 600px at -15% 40%,rgba(255,106,19,.06),transparent 70%),radial-gradient(800px 600px at 100% 100%,rgba(255,90,10,.06),transparent 70%),var(--bg);background-attachment:fixed;padding:0;-webkit-font-smoothing:antialiased}
+.card{background:linear-gradient(160deg,var(--g1),var(--g2) 65%);border:1px solid var(--gl);border-radius:22px;box-shadow:inset 0 1px 0 var(--hi),0 24px 50px -24px rgba(0,0,0,.55)}
+.btn{border-radius:12px;font-weight:600}
+.btn.au{box-shadow:0 10px 28px -8px rgba(255,106,19,.55)}
 
+/* header */
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--sb);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid var(--ln)}
+.top .brand{display:flex;align-items:center;gap:10px;margin-right:auto;flex-wrap:nowrap}
+.top .brand .bvlogo{width:32px;height:32px}
+.top .brand b{font-size:19px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.top .live{font-size:12px;white-space:nowrap;max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+.icb{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gl);background:linear-gradient(160deg,var(--g1),var(--g2));color:var(--ink);cursor:pointer;padding:0}
+.icb svg,.addb svg,.tbb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icb.on{color:var(--au);border-color:color-mix(in srgb,var(--au) 60%,transparent)}
+.icb[hidden]{display:none}
+.addb{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;justify-content:center;flex:none}
+.addb svg{stroke-width:2.4}.addb span{display:none}
+
+/* main + views */
+.main{padding:14px 16px calc(112px + env(safe-area-inset-bottom));max-width:1180px;margin:0 auto}
+.view{display:none}.view.on{display:grid;gap:14px;animation:vin .25s ease}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.vh{padding:6px 2px 2px}.vh h2{margin:0;font-size:clamp(32px,8vw,44px);line-height:1;font-weight:800;letter-spacing:-.045em}.vh p{margin:8px 0 0;font-size:15px}
+.cols{display:grid;gap:14px}
+.sec,.hero,.stats{margin-top:0}.goal{margin-top:20px}
+.sec{padding:20px}
+.alloc h3,.sec h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.tabs{padding:0;gap:8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{min-height:38px;font-size:14px;font-weight:600;background:linear-gradient(160deg,var(--g1),var(--g2))}
+
+/* home hero */
+.hero{gap:14px}
+.hb{position:relative;overflow:hidden;background:radial-gradient(420px 220px at 105% -10%,rgba(255,106,19,.22),transparent 70%),linear-gradient(160deg,var(--g1),var(--g2) 65%)}
+.pname h1{font-size:15px;font-weight:600;color:var(--mu);letter-spacing:0}
+.pname .lnk{font-size:13px;min-height:28px;padding:2px 6px}
+.bal{font-size:clamp(44px,12vw,76px);font-weight:800;letter-spacing:-.05em;margin:10px 0 6px}
+.cv div{border-radius:14px}
+.alloc{padding:20px}
+.stats{gap:10px}.st{padding:16px}.st b{font-size:20px;font-weight:700}
+
+/* freedom */
+.fk{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--au)}
+.fmini{position:relative;display:grid;gap:6px;width:100%;text-align:left;padding:20px 22px;color:var(--ink);cursor:pointer;font:inherit}
+.fmini:hover{border-color:color-mix(in srgb,var(--au) 55%,transparent)}
+.fmini b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.fmini .mu{font-size:14px;max-width:46ch}
+.fmini .gbar{height:8px;margin-top:6px}
+.fgo{position:absolute;top:16px;right:18px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--au) 18%,transparent);color:var(--au);font-weight:700}
+.fbig{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1.05}
+.fbig small,.fhuge small,.fmid small{font-size:.38em;font-weight:600;color:var(--mu);letter-spacing:0;margin-left:3px}
+.fz{position:relative;overflow:hidden;padding:24px 22px;background:radial-gradient(520px 260px at 100% -10%,rgba(255,106,19,.22),transparent 70%),linear-gradient(160deg,var(--g1),var(--g2) 65%)}
+.fzh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fzt{margin:12px 0 8px;font-size:28px;font-weight:800;letter-spacing:-.04em}
+.fhuge{display:block;margin-top:10px;font-size:clamp(60px,17vw,104px);font-weight:800;letter-spacing:-.055em;line-height:1}
+.fsub{margin:10px 0 0;font-size:16px;color:light-dark(#555,#b8b8b8);max-width:44ch}
+.fproj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.fproj div{padding:12px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln)}
+.fproj div>small{display:block;font-size:12px;color:var(--mu);margin-bottom:2px}
+.fmid{display:block;font-size:22px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.fcost{margin-top:18px;padding:16px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--au) 45%,transparent);background:color-mix(in srgb,var(--au) 6%,transparent)}
+.fcost label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.fcr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.fcr b{color:var(--au);font-size:18px;white-space:nowrap}
+
+/* positions: compact list on phones */
+@media(max-width:700px){
+  #tbl table{min-width:0}
+  #tbl th:nth-child(1),#tbl td:nth-child(1),#tbl th:nth-child(4),#tbl td:nth-child(4),#tbl th:nth-child(5),#tbl td:nth-child(5),#tbl th:nth-child(6),#tbl td:nth-child(6),#tbl th:nth-child(8),#tbl td:nth-child(8),#tbl th:nth-child(10),#tbl td:nth-child(10){display:none}
+  #tbl td{padding:12px 4px}#tbl .av{width:28px;height:28px;font-size:10px}
+  #tbl td:nth-child(2) small{display:block;margin:0}
+}
+
+/* settings */
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--ln)}
+.setrow:first-of-type{border-top:0}
+.setrow b{display:block;font-weight:600}.setrow small{display:block;font-size:13px;color:var(--mu)}
+.foot{font-size:12px;margin:4px 2px 0}
+
+/* phone: freedom right after the balance */
+@media(max-width:999px){
+  .view[data-view=home] .hero{display:contents}
+  .view[data-view=home] .tabs{order:0}.view[data-view=home] .hb{order:1}.view[data-view=home] #nudge{order:2}.view[data-view=home] #fmini{order:3}.view[data-view=home] .alloc{order:4}.view[data-view=home] #stats{order:5}.view[data-view=home]>.card{order:6}
+}
+@media(max-width:480px){.top .live{font-size:0;gap:0;padding:6px}}
+#fmini:empty,#stats:empty,#freedom:empty,#nudge:empty{display:none}
+/* bottom tab bar */
+.tb{position:fixed;z-index:16;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:24px;background:var(--sb);border:1px solid var(--gl);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 1px 0 var(--hi),0 18px 40px -10px rgba(0,0,0,.6);max-width:520px;margin:0 auto}
+.tbbrand{display:none}
+.tbb{display:grid;justify-items:center;gap:3px;padding:8px 2px 7px;border:0;border-radius:18px;background:transparent;color:var(--mu);font-size:11px;font-weight:600;cursor:pointer;min-height:54px}
+.tbb.on{color:var(--au);background:color-mix(in srgb,var(--au) 14%,transparent)}
+.tbb svg{width:22px;height:22px}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+.lk{z-index:30}
+
+/* desktop: sidebar */
+@media(min-width:1000px){
+  .tb{top:16px;bottom:16px;left:16px;right:auto;width:230px;max-width:none;margin:0;display:flex;flex-direction:column;gap:4px;padding:18px 12px;border-radius:26px}
+  .tbbrand{display:flex;align-items:center;gap:10px;padding:2px 10px 22px}.tbbrand .bvlogo{width:34px;height:34px}.tbbrand b{font-size:19px;font-weight:800;letter-spacing:-.04em}
+  .tbb{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;font-size:15px;border-radius:14px}
+  .top{margin-left:262px;background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:18px 28px 6px}
+  .top .brand{visibility:hidden}
+  .addb{width:auto;border-radius:12px;padding:0 18px;gap:8px}.addb span{display:inline}
+  .main{margin-left:262px;padding:10px 28px 40px;max-width:1120px}
+  .toast{bottom:24px}
+  .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(min-width:1000px) and (max-width:1180px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* Monero-native */
+svg.xmr{width:18px;height:18px;flex:none;display:block}
+.xchip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;border:1px solid rgba(255,102,0,.35);background:rgba(255,102,0,.08);font-size:13px;white-space:nowrap}
+.xchip[hidden]{display:none}.xchip b{font-weight:700}.xchip span{font-size:12px}
+@media(max-width:480px){.xchip span{display:none}.xchip{padding:5px 9px 5px 5px}}
+@media(max-width:360px){.xchip{display:none}}
+.xbadge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid rgba(255,106,19,.4);background:rgba(255,106,19,.08);font-size:13px;color:var(--au);font-weight:600}
+.xbadge svg.xmr{width:20px;height:20px}
+.balsub{display:block;font-size:16px;font-weight:600;letter-spacing:0;color:var(--mu);margin-top:6px}
+.bal small{font-size:.42em;font-weight:700;letter-spacing:0;color:var(--au)}
+/* onboarding */
+.wel{text-align:left;padding:28px 24px}
+.wel h1{margin:18px 0 8px;font-size:clamp(34px,8vw,52px);line-height:1.02;font-weight:800;letter-spacing:-.045em}
+.wel>p{margin:0 0 18px;font-size:16px;max-width:52ch}
+.prom{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.prom li{padding:12px 14px 12px 40px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln);position:relative;font-size:14.5px;color:var(--mu)}
+.prom li::before{content:"";position:absolute;left:14px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--au);box-shadow:0 0 0 4px color-mix(in srgb,var(--au) 20%,transparent)}
+.prom b{color:var(--ink)}
+/* nudges */
+.nudge{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;padding:16px 18px;border-radius:20px;border:1px solid color-mix(in srgb,var(--au) 45%,transparent);background:color-mix(in srgb,var(--au) 8%,transparent)}
+.nudge .ni{font-size:22px}.nudge b{display:block}.nudge span{font-size:14px;color:var(--mu)}
+.nudge .nb{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+@media(min-width:700px){.nudge{grid-template-columns:auto minmax(0,1fr) auto}.nudge .nb{grid-column:auto}}
+/* asset kinds */
+.kf[data-kind=metal] [data-k~=metal],.kf[data-kind=stock] [data-k~=stock],.kf[data-kind=bond] [data-k~=bond],.kf[data-kind=watch] [data-k~=watch]{display:grid}
+.about .xbadge{margin-top:2px}
+.gnote{font-size:12.5px;margin:10px 0 0}
+/* projection */
+#wproj:empty{display:none}
+.wpt{margin:10px 0 6px;font-size:24px;font-weight:800;letter-spacing:-.035em}
+.wpt2{min-width:0;width:100%;font-size:14px}
+.wpt2 th,.wpt2 td{text-align:right;padding:10px 6px}.wpt2 th:first-child,.wpt2 td:first-child{text-align:left;color:var(--mu);white-space:nowrap}
+.wpt2 td b{display:block;font-weight:700;font-size:15px}.wpt2 td>small{display:block;font-size:12px;color:var(--mu);white-space:nowrap}.wpt2 td{vertical-align:top}
+.wpt2 th.bear{color:var(--dn)}.wpt2 th.base{color:var(--ink)}.wpt2 th.bull{color:var(--up)}
+.wpt2 td.base{background:color-mix(in srgb,var(--au) 7%,transparent)}
+.fsm{font-weight:600}.fsm small{display:inline;font-size:1em;margin-left:1px;color:var(--mu)}
+.weat{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln);font-size:14px}
+.thermo{margin-top:14px;display:grid;gap:8px}.thermo h4{margin:0 0 2px;font-size:14px}
+.th{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--pn2);border:1px solid var(--ln);font-size:13.5px}
+.th span{color:var(--mu)}.th i{font-style:normal;font-weight:700;font-size:12px;padding:3px 9px;border-radius:999px}
+.th.hot i{color:#ff5a5a;background:rgba(255,90,90,.12)}.th.cold i{color:#5aa9ff;background:rgba(90,169,255,.12)}.th.neu i{color:var(--mu);background:var(--pn2)}
+.wpa{margin-top:14px}.wpa summary{cursor:pointer;font-weight:600;font-size:14px}.wpag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin-top:12px}
+@media(max-width:420px){.wpt2{font-size:12.5px}.wpt2 th,.wpt2 td{padding:8px 3px}}
+/* modes */
+.segm{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--pn2);border:1px solid var(--ln);flex-wrap:wrap}
+.segm button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--mu);font-weight:600;cursor:pointer;white-space:nowrap}
+.segm button.on{background:color-mix(in srgb,var(--au) 18%,transparent);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--au) 55%,transparent)}
+.segm svg.xmr{width:18px;height:18px}
+.setrow.col{flex-direction:column;align-items:stretch;gap:10px}
+.wmode{margin:0 0 18px;display:grid;gap:8px}.wmode b{font-size:15px}
+.xbadge svg.xmr+svg.xmr{margin-left:-10px}
+.bal .bsym{font-size:.6em;color:#f7931a;margin-right:4px;letter-spacing:0}
+.xchip span[title]{font-size:12px;color:var(--mu)}
+:root[data-mode=btc] .dn2>div:first-child{order:2}
+@media(max-width:480px){.xchip span[title]{display:none}}
+.av.avl svg{width:100%;height:100%;display:block;margin:0}
+@media(max-width:600px){.cr{grid-template-columns:minmax(0,1fr) auto auto}}
+@media(max-width:430px){#tbl th:nth-child(3),#tbl td:nth-child(3){display:none}}
+
+</style>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EN={"Στήριξε το Black Vault": "Support Black Vault", "Ανοιχτός κώδικας · δωρεάν για πάντα": "Open source · free forever", "Χωρίς διαφημίσεις, χωρίς tracking, χωρίς συνδρομές. Το Black Vault συνεχίζει χάρη σε όσους το στηρίζουν.": "No ads, no tracking, no subscriptions. Black Vault keeps going thanks to the people who support it.", "Αντιγραφή διεύθυνσης": "Copy address", "Οι δωρεές σε Monero είναι ιδιωτικές από προεπιλογή.": "Monero donations are private by default.", "Φόρτωση…": "Loading…", "Απόκρυψη ποσών": "Hide amounts", "Εμφάνιση ποσών": "Show amounts", "+ Προσθήκη": "+ Add", "Cash · μετρητά": "Cash", "π.χ. Μετρητά σπίτι, Revolut": "e.g. Cash at home, Revolut", "Περιγραφή": "Description", "Ποσό": "Amount", "Νόμισμα": "Currency", "Θέσεις": "Positions", "Σενάριο Προέδρου": "President's Scenario", "Αν ένα coin πάει σε τιμή-στόχο, πόσο αξίζει το portfolio και πόσο κοντά είσαι στον στόχο;": "If a coin hits a target price, what is the portfolio worth and how close are you to your goal?", "Ιστορικό αξίας": "Value history", "Ένα σημείο τη μέρα, κάθε φορά που ανοίγεις τη σελίδα": "One point a day, each time you open the page", "Αντίγραφο ασφαλείας (export / import)": "Backup (export / import)", "Αντέγραψε όλα τα portfolios σου ως JSON ή επικόλλησε ένα αντίγραφο για να τα επαναφέρεις.": "Copy all your portfolios as JSON, or paste a backup to restore them.", "Αντιγραφή": "Copy", "Εισαγωγή": "Import", "Τιμές από τον CoinGecko connector σου. Τα δεδομένα σου είναι ιδιωτικά, κανείς άλλος δεν τα βλέπει. Δεν αποτελεί επενδυτική συμβουλή.": "Prices from your CoinGecko connector. Your data is private; nobody else can see it. Not financial advice.", "Χωρίς live τιμές (σύνδεσε CoinGecko)": "No live prices (connect CoinGecko)", "Σφάλμα τιμών, ξαναδοκιμάζει": "Price error, retrying", "+ Νέο portfolio": "+ New portfolio", "Το θησαυροφυλάκιο είναι άδειο": "The vault is empty", "Φτιάξε το πρώτο σου portfolio και πρόσθεσε τα coins σου με ποσότητα και τιμή αγοράς.": "Create your first portfolio and add your coins with quantity and buy price.", "Νέο portfolio": "New portfolio", "Δοκίμασε με παράδειγμα": "Try with an example", "Λοιπά": "Other", "Επεξεργασία": "Edit", "τελευταίες 24ω": "last 24h", "του στόχου": "of goal", "Ο στόχος πιάστηκε": "Goal reached", "λείπουν": "missing", "χρειάζεται": "needs", "+ Βάλε στόχο (π.χ. $50.000)": "+ Set a goal (e.g. $50,000)", "Κατανομή": "Allocation", "Δεν υπάρχουν θέσεις ακόμα": "No positions yet", "Συνολικό PnL": "Total PnL", "Επενδυμένο κεφάλαιο": "Invested capital", "σύνολο αγορών": "total of buys", "Top 24ω": "Top 24h", "«πυρομαχικά»": "dry powder", "Σύνολο": "Total", "της αξίας": "of value", "Διαγραφή": "Delete", "Πρόσθεσε μετρητά ή χρήματα στην τράπεζα. Μετράνε στη συνολική αξία και στον στόχο.": "Add cash or money in the bank. It counts toward total value and your goal.", "Όνομα": "Name", "Τιμή": "Price", "24ω": "24h", "7η": "7d", "7 ημέρες": "Last 7 days", "Θέση": "Holdings", "Μ.Τ. αγοράς": "Avg buy", "χειροκίνητη": "manual", "για break-even": "to break even", "Νέα συναλλαγή": "New transaction", "Δεν έχεις θέσεις σε αυτό το portfolio.": "No positions in this portfolio.", "+ Πρόσθεσε το πρώτο coin": "+ Add your first coin", "Δολάριο": "Dollar", "Ευρώ": "Euro", "Πρόσθεσε θέσεις για να τρέξεις σενάρια.": "Add positions to run scenarios.", "Τιμή-στόχος ($)": "Target price ($)", "Νέα αξία portfolio": "New portfolio value", "Για να πιάσεις τον στόχο μόνο με": "To reach your goal with only", "ανά coin": "per coin", "Ξανάνοιξε αύριο για να δεις καμπύλη": "Come back tomorrow to see a curve", "Δεν υπάρχουν σημεία ακόμα": "No data points yet", "Αγορά": "Buy", "Πώληση": "Sell", "Αναζήτηση, π.χ. monero, btc": "Search, e.g. monero, btc", "Σύμβολο, π.χ. XMR": "Symbol, e.g. XMR", "Ποσότητα": "Quantity", "Τιμή ανά coin ($)": "Price per coin ($)", "Ημερομηνία": "Date", "Σημείωση": "Note", "π.χ. Kraken": "e.g. Kraken", "Άκυρο": "Cancel", "Αποθήκευση": "Save", "Χωρίς CoinGecko: η τιμή που θα βάλεις μένει ως τρέχουσα τιμή.": "Without CoinGecko: the price you enter stays as the current price.", "Αναζήτηση…": "Searching…", "Δεν βρέθηκε": "Not found", "Η αναζήτηση απέτυχε, δοκίμασε ξανά": "Search failed, try again", "Επεξεργασία portfolio": "Edit portfolio", "π.χ. 50k coming": "e.g. 50k coming", "Στόχος σε $ (προαιρετικό)": "Goal in $ (optional)", "Τρέχουσα τιμή (χειροκίνητα)": "Current price (manual)", "Ορισμός": "Set", "Ημ/νία": "Date", "Τύπος": "Type", "Ποσ.": "Qty", "Κλείσιμο": "Close", "+ Συναλλαγή": "+ Transaction", "Διάλεξε coin από τη λίστα.": "Pick a coin from the list.", "Βάλε ποσότητα μεγαλύτερη από 0.": "Enter a quantity above 0.", "Βάλε τιμή ανά coin.": "Enter a price per coin.", "Δεν έχεις τόση ποσότητα για πώληση.": "You don't hold that much to sell.", "Σίγουρα; Πάτα ξανά": "Sure? Click again", "παράδειγμα": "example", "Αντιγράφηκε": "Copied", "Επίλεξε το κείμενο και αντέγραψέ το": "Select the text and copy it", "Έγινε εισαγωγή": "Imported", "Μη έγκυρο JSON": "Invalid JSON", "Νέα συναλλαγή ": "New transaction", "assets": "assets", "Live": "Live", "Λίγα": "Few", "Πλάνο DCA": "DCA plan", "+ Νέο πλάνο": "+ New plan", "DCA backtest": "DCA backtest", "Αν επένδυες σταθερά το ίδιο ποσό στο παρελθόν, τι θα είχες σήμερα;": "If you had invested the same amount on a schedule, what would you have today?", "Κάθε εβδομάδα": "Every week", "Κάθε 2 εβδομάδες": "Every 2 weeks", "Κάθε μήνα": "Every month", "Επόμενη αγορά": "Next buy", "σε εκκρεμότητα": "pending", "Καταχώρηση αγοράς": "Log buy", "Μηνιαία δέσμευση": "Monthly commitment", "Επενδύθηκαν μέσω DCA": "Invested via DCA", "μήνες ως τον στόχο με σταθερές τιμές": "months to goal at flat prices", "Δεν έχεις πλάνο DCA. Φτιάξε ένα για να επενδύεις σταθερά, π.χ. $100 σε XMR κάθε εβδομάδα.": "No DCA plan yet. Create one to invest on a schedule, e.g. $100 in XMR every week.", "Νέο πλάνο DCA": "New DCA plan", "Ποσό ανά αγορά ($)": "Amount per buy ($)", "Συχνότητα": "Frequency", "Έναρξη": "Start", "Βάλε ποσό μεγαλύτερο από 0.": "Enter an amount above 0.", "Περίοδος": "Period", "90 ημέρες": "90 days", "1 χρόνος": "1 year", "Όλο το ιστορικό": "All time", "Τρέξε backtest": "Run backtest", "Υπολογισμός…": "Calculating…", "Επένδυσες": "Invested", "Αξία σήμερα": "Value today", "Μέση τιμή": "Avg price", "Αγορές": "Buys", "Αντί για όλα μαζί στην αρχή": "vs. all at once at the start", "Το backtest χρειάζεται τον CoinGecko connector.": "The backtest needs the CoinGecko connector.", "Το backtest απέτυχε, δοκίμασε ξανά": "Backtest failed, try again", "Σταμάτησε το πλάνο": "Stop plan", "ολοκληρωμένες": "done", "Κλείδωμα": "Lock", "Privacy & ασφάλεια": "Privacy & security", "Τα δεδομένα σου, όχι δικά μας.": "Your portfolio, not our data.", "Το vault είναι κλειδωμένο και κρυπτογραφημένο. Βάλε τη φράση σου για να το ανοίξεις.": "The vault is locked and encrypted. Enter your passphrase to open it.", "Φράση πρόσβασης": "Passphrase", "Ξεκλείδωμα": "Unlock", "Ξέχασα τη φράση · διαγραφή vault": "Forgot passphrase · wipe vault", "Λάθος φράση.": "Wrong passphrase.", "Άνοιγμα…": "Opening…", "Σίγουρα; Όλα τα δεδομένα θα σβηστούν οριστικά. Πάτα ξανά.": "Sure? All data will be erased for good. Click again.", "Πού μένουν τα δεδομένα": "Where your data lives", "Cloud sync (ιδιωτικό στον λογαριασμό σου)": "Cloud sync (private to your account)", "Μόνο σε αυτή τη συσκευή": "This device only", "Με κρυπτογράφηση, ακόμα και το cloud αντίγραφο είναι ακαταλαβίστικο χωρίς τη φράση σου.": "With encryption, even the cloud copy is unreadable without your passphrase.", "Στο local-only τίποτα δεν φεύγει από αυτόν τον browser. Αν σβήσεις τα δεδομένα του browser, χάνονται: κράτα backup.": "In local-only mode nothing leaves this browser. Clearing browser data erases it, so keep a backup.", "Σβήσε το cloud αντίγραφο": "Delete cloud copy", "Το cloud αντίγραφο σβήστηκε.": "Cloud copy deleted.", "Κρυπτογράφηση vault": "Vault encryption", "Όλα κρυπτογραφούνται στη συσκευή σου (AES-256) πριν αποθηκευτούν. Κανείς δεν μπορεί να τα διαβάσει χωρίς τη φράση σου, ούτε εμείς.": "Everything is encrypted on your device (AES-256) before it is saved. Nobody can read it without your passphrase, not even us.", "Νέα φράση (τουλάχιστον 8 χαρακτήρες)": "New passphrase (at least 8 characters)", "Επανάληψη φράσης": "Repeat passphrase", "Κρυπτογράφησε το vault": "Encrypt the vault", "Αν ξεχάσεις τη φράση, τα δεδομένα δεν ανακτώνται με κανέναν τρόπο.": "If you forget the passphrase, the data cannot be recovered in any way.", "Η φράση θέλει τουλάχιστον 8 χαρακτήρες.": "The passphrase needs at least 8 characters.", "Οι φράσεις δεν ταιριάζουν.": "The passphrases do not match.", "Κρυπτογράφηση…": "Encrypting…", "Ενεργή": "On", "Κλείδωμα μετά από αδράνεια": "Auto-lock after inactivity", "Ποτέ": "Never", "λεπτά": "minutes", "Κλείδωσε τώρα": "Lock now", "Αφαίρεση κρυπτογράφησης": "Remove encryption", "Σίγουρα; Τα δεδομένα θα αποθηκεύονται χωρίς κρυπτογράφηση. Πάτα ξανά.": "Sure? Data will be stored unencrypted. Click again.", "Αντίγραφο ασφαλείας": "Backup", "Με κωδικό, το backup κρυπτογραφείται και είναι άχρηστο σε όποιον δεν τον ξέρει.": "With a password, the backup is encrypted and useless to anyone who does not know it.", "Κωδικός backup (προαιρετικό)": "Backup password (optional)", "Το backup είναι κρυπτογραφημένο: βάλε τον κωδικό του.": "This backup is encrypted: enter its password.", "Λάθος κωδικός backup.": "Wrong backup password.", "Κρυπτογραφημένο backup αντιγράφηκε": "Encrypted backup copied", "Πλήκτρα: H απόκρυψη ποσών · L κλείδωμα": "Keys: H hide amounts · L lock", "Επόμενο milestone": "Next milestone", "Τελικός στόχος": "Final goal", "μήνες με το DCA σου": "months with your DCA", "Milestones ($, χωρισμένα με κόμμα)": "Milestones ($, comma separated)", "Αυτόματα": "Auto", "Milestone πιάστηκε": "Milestone reached", "Όλα τα milestones πιάστηκαν": "All milestones reached", "Ακίνητα & assets": "Real estate & assets", "Σπίτι": "Home", "Οικόπεδο": "Land", "Όχημα": "Vehicle", "Άλλο": "Other", "Νέο asset": "New asset", "Επεξεργασία asset": "Edit asset", "π.χ. Διαμέρισμα στο κέντρο": "e.g. City apartment", "Περιοχή": "Area", "π.χ. Κέντρο πόλης": "e.g. Downtown", "Τιμή €/m² περιοχής": "Area price €/m²", "Ετήσια μεταβολή τιμής %": "Yearly price change %", "Χρέος / δάνειο (€)": "Debt / loan (€)", "Τιμή αγοράς (€)": "Purchase price (€)", "Ημερομηνία αγοράς": "Purchase date", "Απαξίωση % τον χρόνο": "Depreciation % per year", "Αξία (€)": "Value (€)", "Βάλε το €/m² από δείκτη τιμών της περιοχής (π.χ. Spitogatos). Η αξία κινείται καθημερινά με βάση την ετήσια μεταβολή: είναι εκτίμηση, όχι τιμή πώλησης.": "Enter €/m² from an area price index (e.g. Spitogatos). The value moves daily based on the yearly change: it is an estimate, not a sale price.", "Πρόσθεσε σπίτια, οικόπεδα, αυτοκίνητα, μηχανές ή άλλα assets. Μετράνε στη συνολική περιουσία και στους στόχους.": "Add homes, land, cars, motorcycles or other assets. They count toward net worth and goals.", "εκτίμηση": "estimate", "από την καταχώρηση": "since added", "χρέος": "debt", "Συμπλήρωσε τα βασικά πεδία.": "Fill in the main fields.", "Ακίνητα": "Real estate", "Οχήματα": "Vehicles", "Assets": "Assets", "Εισοδήματα": "Income", "Πρόβλεψη περιουσίας": "Net worth projection", "Πού θα είσαι σε 1, 2, 5 και 10 χρόνια αν αποταμιεύεις ή επενδύεις μέρος του εισοδήματός σου.": "Where you will be in 1, 2, 5 and 10 years if you save or invest part of your income.", "π.χ. Μισθός, freelance, ενοίκιο": "e.g. Salary, freelance, rent", "Μηνιαίο ποσό": "Monthly amount", "+ Εισόδημα": "+ Income", "Μηνιαία έξοδα (€)": "Monthly expenses (€)", "Ελεύθερα κάθε μήνα": "Free each month", "Πρόσθεσε τις πηγές εισοδήματός σου με μέσο όρο ανά μήνα.": "Add your income sources with their monthly average.", "το μήνα": "per month", "Αποταμίευση % εισοδήματος": "Save % of income", "Απόδοση επένδυσης %/χρόνο": "Investment return %/year", "Απόδοση crypto %/χρόνο (υπόθεση)": "Crypto return %/year (assumption)", "Αποταμιεύεις": "You save", "Η αποταμίευση ξεπερνά τα ελεύθερα χρήματα μετά τα έξοδα.": "Savings exceed what is left after expenses.", "Χρόνια": "Years", "Μόνο αποταμίευση": "Save only", "Επένδυση": "Invest", "Crypto DCA": "Crypto DCA", "Η σημερινή περιουσία μένει σταθερή· προστίθενται μόνο οι νέες αποταμιεύσεις. Οι αποδόσεις είναι υποθέσεις, όχι πρόβλεψη.": "Today’s net worth is held flat; only new savings are added. Returns are assumptions, not a forecast.", "Πρόσθεσε εισοδήματα για να δεις την πρόβλεψη.": "Add income to see the projection.", "μήνες με τις αποταμιεύσεις σου": "months with your savings", "χρόνια": "years", "από την αγορά": "since purchase"};
+const EN={"Στήριξε το Black Vault": "Support Black Vault", "Ανοιχτός κώδικας · δωρεάν για πάντα": "Open source · free forever", "Χωρίς διαφημίσεις, χωρίς tracking, χωρίς συνδρομές. Το Black Vault συνεχίζει χάρη σε όσους το στηρίζουν.": "No ads, no tracking, no subscriptions. Black Vault keeps going thanks to the people who support it.", "Αντιγραφή διεύθυνσης": "Copy address", "Οι δωρεές σε Monero είναι ιδιωτικές από προεπιλογή.": "Monero donations are private by default.", "Φόρτωση…": "Loading…", "Απόκρυψη ποσών": "Hide amounts", "Εμφάνιση ποσών": "Show amounts", "+ Προσθήκη": "+ Add", "Cash · μετρητά": "Cash", "π.χ. Μετρητά σπίτι, Revolut": "e.g. Cash at home, Revolut", "Περιγραφή": "Description", "Ποσό": "Amount", "Νόμισμα": "Currency", "Θέσεις": "Positions", "Σενάριο Προέδρου": "President's Scenario", "Αν ένα coin πάει σε τιμή-στόχο, πόσο αξίζει το portfolio και πόσο κοντά είσαι στον στόχο;": "If a coin hits a target price, what is the portfolio worth and how close are you to your goal?", "Ιστορικό αξίας": "Value history", "Ένα σημείο τη μέρα, κάθε φορά που ανοίγεις τη σελίδα": "One point a day, each time you open the page", "Αντίγραφο ασφαλείας (export / import)": "Backup (export / import)", "Αντέγραψε όλα τα portfolios σου ως JSON ή επικόλλησε ένα αντίγραφο για να τα επαναφέρεις.": "Copy all your portfolios as JSON, or paste a backup to restore them.", "Αντιγραφή": "Copy", "Εισαγωγή": "Import", "Τιμές από τον CoinGecko connector σου. Τα δεδομένα σου είναι ιδιωτικά, κανείς άλλος δεν τα βλέπει. Δεν αποτελεί επενδυτική συμβουλή.": "Prices from your CoinGecko connector. Your data is private; nobody else can see it. Not financial advice.", "Χωρίς live τιμές (σύνδεσε CoinGecko)": "No live prices (connect CoinGecko)", "Σφάλμα τιμών, ξαναδοκιμάζει": "Price error, retrying", "+ Νέο portfolio": "+ New portfolio", "Το θησαυροφυλάκιο είναι άδειο": "The vault is empty", "Φτιάξε το πρώτο σου portfolio και πρόσθεσε τα coins σου με ποσότητα και τιμή αγοράς.": "Create your first portfolio and add your coins with quantity and buy price.", "Νέο portfolio": "New portfolio", "Δοκίμασε με παράδειγμα": "Try with an example", "Λοιπά": "Other", "Επεξεργασία": "Edit", "τελευταίες 24ω": "last 24h", "του στόχου": "of goal", "Ο στόχος πιάστηκε": "Goal reached", "λείπουν": "missing", "χρειάζεται": "needs", "+ Βάλε στόχο (π.χ. $1.000.000)": "+ Set a goal (e.g. $1,000,000)", "Κατανομή": "Allocation", "Δεν υπάρχουν θέσεις ακόμα": "No positions yet", "Συνολικό PnL": "Total PnL", "Επενδυμένο κεφάλαιο": "Invested capital", "σύνολο αγορών": "total of buys", "Top 24ω": "Top 24h", "«πυρομαχικά»": "dry powder", "Σύνολο": "Total", "της αξίας": "of value", "Διαγραφή": "Delete", "Πρόσθεσε μετρητά ή χρήματα στην τράπεζα. Μετράνε στη συνολική αξία και στον στόχο.": "Add cash or money in the bank. It counts toward total value and your goal.", "Όνομα": "Name", "Τιμή": "Price", "24ω": "24h", "7η": "7d", "7 ημέρες": "Last 7 days", "Θέση": "Holdings", "Μ.Τ. αγοράς": "Avg buy", "χειροκίνητη": "manual", "για break-even": "to break even", "Νέα συναλλαγή": "New transaction", "Δεν έχεις θέσεις σε αυτό το portfolio.": "No positions in this portfolio.", "+ Πρόσθεσε το πρώτο coin": "+ Add your first coin", "Δολάριο": "Dollar", "Ευρώ": "Euro", "Πρόσθεσε θέσεις για να τρέξεις σενάρια.": "Add positions to run scenarios.", "Τιμή-στόχος ($)": "Target price ($)", "Νέα αξία portfolio": "New portfolio value", "Για να πιάσεις τον στόχο μόνο με": "To reach your goal with only", "ανά coin": "per coin", "Ξανάνοιξε αύριο για να δεις καμπύλη": "Come back tomorrow to see a curve", "Δεν υπάρχουν σημεία ακόμα": "No data points yet", "Αγορά": "Buy", "Πώληση": "Sell", "Αναζήτηση, π.χ. monero, btc": "Search, e.g. monero, btc", "Σύμβολο, π.χ. XMR": "Symbol, e.g. XMR", "Ποσότητα": "Quantity", "Τιμή ανά coin ($)": "Price per coin ($)", "Ημερομηνία": "Date", "Σημείωση": "Note", "π.χ. Kraken": "e.g. Kraken", "Άκυρο": "Cancel", "Αποθήκευση": "Save", "Χωρίς CoinGecko: η τιμή που θα βάλεις μένει ως τρέχουσα τιμή.": "Without CoinGecko: the price you enter stays as the current price.", "Αναζήτηση…": "Searching…", "Δεν βρέθηκε": "Not found", "Η αναζήτηση απέτυχε, δοκίμασε ξανά": "Search failed, try again", "Επεξεργασία portfolio": "Edit portfolio", "π.χ. Κύριο vault, Μακροπρόθεσμα, Freedom fund": "e.g. Main vault, Long-term, Freedom fund", "Στόχος σε $ (προαιρετικό)": "Goal in $ (optional)", "Τρέχουσα τιμή (χειροκίνητα)": "Current price (manual)", "Ορισμός": "Set", "Ημ/νία": "Date", "Τύπος": "Type", "Ποσ.": "Qty", "Κλείσιμο": "Close", "+ Συναλλαγή": "+ Transaction", "Διάλεξε coin από τη λίστα.": "Pick a coin from the list.", "Βάλε ποσότητα μεγαλύτερη από 0.": "Enter a quantity above 0.", "Βάλε τιμή ανά coin.": "Enter a price per coin.", "Δεν έχεις τόση ποσότητα για πώληση.": "You don't hold that much to sell.", "Σίγουρα; Πάτα ξανά": "Sure? Click again", "παράδειγμα": "example", "Αντιγράφηκε": "Copied", "Επίλεξε το κείμενο και αντέγραψέ το": "Select the text and copy it", "Έγινε εισαγωγή": "Imported", "Μη έγκυρο JSON": "Invalid JSON", "Νέα συναλλαγή ": "New transaction", "assets": "assets", "Live": "Live", "Λίγα": "Few", "Πλάνο DCA": "DCA plan", "+ Νέο πλάνο": "+ New plan", "DCA backtest": "DCA backtest", "Αν επένδυες σταθερά το ίδιο ποσό στο παρελθόν, τι θα είχες σήμερα;": "If you had invested the same amount on a schedule, what would you have today?", "Κάθε εβδομάδα": "Every week", "Κάθε 2 εβδομάδες": "Every 2 weeks", "Κάθε μήνα": "Every month", "Επόμενη αγορά": "Next buy", "σε εκκρεμότητα": "pending", "Καταχώρηση αγοράς": "Log buy", "Μηνιαία δέσμευση": "Monthly commitment", "Επενδύθηκαν μέσω DCA": "Invested via DCA", "μήνες ως τον στόχο με σταθερές τιμές": "months to goal at flat prices", "Δεν έχεις πλάνο DCA. Φτιάξε ένα για να επενδύεις σταθερά, π.χ. $100 σε XMR κάθε εβδομάδα.": "No DCA plan yet. Create one to invest on a schedule, e.g. $100 in XMR every week.", "Νέο πλάνο DCA": "New DCA plan", "Ποσό ανά αγορά ($)": "Amount per buy ($)", "Συχνότητα": "Frequency", "Έναρξη": "Start", "Βάλε ποσό μεγαλύτερο από 0.": "Enter an amount above 0.", "Περίοδος": "Period", "90 ημέρες": "90 days", "1 χρόνος": "1 year", "Όλο το ιστορικό": "All time", "Τρέξε backtest": "Run backtest", "Υπολογισμός…": "Calculating…", "Επένδυσες": "Invested", "Αξία σήμερα": "Value today", "Μέση τιμή": "Avg price", "Αγορές": "Buys", "Αντί για όλα μαζί στην αρχή": "vs. all at once at the start", "Το backtest χρειάζεται τον CoinGecko connector.": "The backtest needs the CoinGecko connector.", "Το backtest απέτυχε, δοκίμασε ξανά": "Backtest failed, try again", "Σταμάτησε το πλάνο": "Stop plan", "ολοκληρωμένες": "done", "Κλείδωμα": "Lock", "Privacy & ασφάλεια": "Privacy & security", "Τα δεδομένα σου, όχι δικά μας.": "Your portfolio, not our data.", "Το vault είναι κλειδωμένο και κρυπτογραφημένο. Βάλε τη φράση σου για να το ανοίξεις.": "The vault is locked and encrypted. Enter your passphrase to open it.", "Φράση πρόσβασης": "Passphrase", "Ξεκλείδωμα": "Unlock", "Ξέχασα τη φράση · διαγραφή vault": "Forgot passphrase · wipe vault", "Λάθος φράση.": "Wrong passphrase.", "Άνοιγμα…": "Opening…", "Σίγουρα; Όλα τα δεδομένα θα σβηστούν οριστικά. Πάτα ξανά.": "Sure? All data will be erased for good. Click again.", "Πού μένουν τα δεδομένα": "Where your data lives", "Cloud sync (ιδιωτικό στον λογαριασμό σου)": "Cloud sync (private to your account)", "Μόνο σε αυτή τη συσκευή": "This device only", "Με κρυπτογράφηση, ακόμα και το cloud αντίγραφο είναι ακαταλαβίστικο χωρίς τη φράση σου.": "With encryption, even the cloud copy is unreadable without your passphrase.", "Στο local-only τίποτα δεν φεύγει από αυτόν τον browser. Αν σβήσεις τα δεδομένα του browser, χάνονται: κράτα backup.": "In local-only mode nothing leaves this browser. Clearing browser data erases it, so keep a backup.", "Σβήσε το cloud αντίγραφο": "Delete cloud copy", "Το cloud αντίγραφο σβήστηκε.": "Cloud copy deleted.", "Κρυπτογράφηση vault": "Vault encryption", "Όλα κρυπτογραφούνται στη συσκευή σου (AES-256) πριν αποθηκευτούν. Κανείς δεν μπορεί να τα διαβάσει χωρίς τη φράση σου, ούτε εμείς.": "Everything is encrypted on your device (AES-256) before it is saved. Nobody can read it without your passphrase, not even us.", "Νέα φράση (τουλάχιστον 8 χαρακτήρες)": "New passphrase (at least 8 characters)", "Επανάληψη φράσης": "Repeat passphrase", "Κρυπτογράφησε το vault": "Encrypt the vault", "Αν ξεχάσεις τη φράση, τα δεδομένα δεν ανακτώνται με κανέναν τρόπο.": "If you forget the passphrase, the data cannot be recovered in any way.", "Η φράση θέλει τουλάχιστον 8 χαρακτήρες.": "The passphrase needs at least 8 characters.", "Οι φράσεις δεν ταιριάζουν.": "The passphrases do not match.", "Κρυπτογράφηση…": "Encrypting…", "Ενεργή": "On", "Κλείδωμα μετά από αδράνεια": "Auto-lock after inactivity", "Ποτέ": "Never", "λεπτά": "minutes", "Κλείδωσε τώρα": "Lock now", "Αφαίρεση κρυπτογράφησης": "Remove encryption", "Σίγουρα; Τα δεδομένα θα αποθηκεύονται χωρίς κρυπτογράφηση. Πάτα ξανά.": "Sure? Data will be stored unencrypted. Click again.", "Αντίγραφο ασφαλείας": "Backup", "Με κωδικό, το backup κρυπτογραφείται και είναι άχρηστο σε όποιον δεν τον ξέρει.": "With a password, the backup is encrypted and useless to anyone who does not know it.", "Κωδικός backup (προαιρετικό)": "Backup password (optional)", "Το backup είναι κρυπτογραφημένο: βάλε τον κωδικό του.": "This backup is encrypted: enter its password.", "Λάθος κωδικός backup.": "Wrong backup password.", "Κρυπτογραφημένο backup αντιγράφηκε": "Encrypted backup copied", "Πλήκτρα: H απόκρυψη ποσών · L κλείδωμα": "Keys: H hide amounts · L lock", "Επόμενο milestone": "Next milestone", "Τελικός στόχος": "Final goal", "μήνες με το DCA σου": "months with your DCA", "Milestones ($, χωρισμένα με κόμμα)": "Milestones ($, comma separated)", "Αυτόματα": "Auto", "Milestone πιάστηκε": "Milestone reached", "Όλα τα milestones πιάστηκαν": "All milestones reached", "Ακίνητα & assets": "Real estate & assets", "Σπίτι": "Home", "Οικόπεδο": "Land", "Όχημα": "Vehicle", "Άλλο": "Other", "Νέο asset": "New asset", "Επεξεργασία asset": "Edit asset", "π.χ. Διαμέρισμα στο κέντρο": "e.g. City apartment", "Περιοχή": "Area", "π.χ. Κέντρο πόλης": "e.g. Downtown", "Τιμή €/m² περιοχής": "Area price €/m²", "Ετήσια μεταβολή τιμής %": "Yearly price change %", "Χρέος / δάνειο (€)": "Debt / loan (€)", "Τιμή αγοράς (€)": "Purchase price (€)", "Ημερομηνία αγοράς": "Purchase date", "Απαξίωση % τον χρόνο": "Depreciation % per year", "Αξία (€)": "Value (€)", "Βάλε το €/m² από δείκτη τιμών της περιοχής (π.χ. Spitogatos). Η αξία κινείται καθημερινά με βάση την ετήσια μεταβολή: είναι εκτίμηση, όχι τιμή πώλησης.": "Enter €/m² from an area price index (e.g. Spitogatos). The value moves daily based on the yearly change: it is an estimate, not a sale price.", "Πρόσθεσε σπίτια, οικόπεδα, αυτοκίνητα, μηχανές ή άλλα assets. Μετράνε στη συνολική περιουσία και στους στόχους.": "Add homes, land, cars, motorcycles or other assets. They count toward net worth and goals.", "εκτίμηση": "estimate", "από την καταχώρηση": "since added", "χρέος": "debt", "Συμπλήρωσε τα βασικά πεδία.": "Fill in the main fields.", "Ακίνητα": "Real estate", "Οχήματα": "Vehicles", "Assets": "Assets", "Εισοδήματα": "Income", "Πρόβλεψη περιουσίας": "Net worth projection", "Πού θα είσαι σε 1, 2, 5 και 10 χρόνια αν αποταμιεύεις ή επενδύεις μέρος του εισοδήματός σου.": "Where you will be in 1, 2, 5 and 10 years if you save or invest part of your income.", "π.χ. Μισθός, freelance, ενοίκιο": "e.g. Salary, freelance, rent", "Μηνιαίο ποσό": "Monthly amount", "+ Εισόδημα": "+ Income", "Μηνιαία έξοδα (€)": "Monthly expenses (€)", "Ελεύθερα κάθε μήνα": "Free each month", "Πρόσθεσε τις πηγές εισοδήματός σου με μέσο όρο ανά μήνα.": "Add your income sources with their monthly average.", "το μήνα": "per month", "Αποταμίευση % εισοδήματος": "Save % of income", "Απόδοση επένδυσης %/χρόνο": "Investment return %/year", "Απόδοση crypto %/χρόνο (υπόθεση)": "Crypto return %/year (assumption)", "Αποταμιεύεις": "You save", "Η αποταμίευση ξεπερνά τα ελεύθερα χρήματα μετά τα έξοδα.": "Savings exceed what is left after expenses.", "Χρόνια": "Years", "Μόνο αποταμίευση": "Save only", "Επένδυση": "Invest", "Crypto DCA": "Crypto DCA", "Η σημερινή περιουσία μένει σταθερή· προστίθενται μόνο οι νέες αποταμιεύσεις. Οι αποδόσεις είναι υποθέσεις, όχι πρόβλεψη.": "Today’s net worth is held flat; only new savings are added. Returns are assumptions, not a forecast.", "Πρόσθεσε εισοδήματα για να δεις την πρόβλεψη.": "Add income to see the projection.", "μήνες με τις αποταμιεύσεις σου": "months with your savings", "χρόνια": "years", "από την αγορά": "since purchase"};
 const t=k=>S.lang==='el'?k:(EN[k]||k);
 const LS='vault.v1',LP='vault.prices.v1',LE='vault.enc.v1';
 const SEC={salt:null,key:null,locked:false,blob:null};
@@ -266,7 +446,7 @@ async function derive(pass,salt){const k=await crypto.subtle.importKey('raw',new
   return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function encO(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj)));return{iv:b64(iv),ct:b64(ct)}}
 async function decO(key,o){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(o.iv)},key,ub(o.ct));return JSON.parse(new TextDecoder().decode(pt))}
-const REF=['bitcoin','monero','euro-coin'];
+const REF=['bitcoin','monero','euro-coin','pax-gold','kinesis-silver'];
 const STABLE=['usdt','usdc','dai','fdusd','usde','pyusd','tusd','usds','eurc'];
 const COLS=['#ff6a13','#34d58f','#5aa9ff','#ff7a59','#b48cff','#ff5fa2','#3cc8c8','#9aa5a0'];
 let S={portfolios:[],active:null,privacy:false,lang:'en'},P={},snaps={},stamp=0,live='load';
@@ -285,9 +465,9 @@ const act=()=>S.portfolios.find(p=>p.id===S.active)||S.portfolios[0];
 
 function eur(){const e=P['euro-coin'];return e&&e.price?e.price:null}
 function cashUsd(c){return c.cur==='EUR'?c.amt*(eur()||1.08):+c.amt||0}
-const yrs=s=>Math.max(0,(Date.now()-new Date(s+'T12:00').getTime())/(365.25*864e5));
-function aVal(a){const y=yrs(a.since);let base,v;
-  if(a.kind==='vehicle'){base=+a.price;v=base*(1-(+a.dep||0)/100)**y}else if(a.kind==='other'){base=+a.val;v=base*(1+(+a.gr||0)/100)**y}else{base=a.m2*a.ppm;v=base*(1+(+a.gr||0)/100)**y}
+const yrs=s=>{const v=(Date.now()-new Date(s+'T12:00').getTime())/(365.25*864e5);return v>0?v:0};
+function aVal(a){if(!AK[a.kind])a.kind='other';const y=yrs(a.since);let base,v;
+  if(a.kind==='vehicle'){base=+a.price;v=base*(1-(+a.dep||0)/100)**y}else if(a.kind==='metal'){const oz=a.mu==='oz'?+a.mw:(+a.mw||0)/31.1035,pr=P[a.mt==='silver'?'kinesis-silver':'pax-gold'],sp=pr&&pr.price?pr.price:0;base=+a.mb||0;v=sp?oz*sp*(1+(+a.mp||0)/100)/(eur()||1.08):base;if(!base)base=v}else if(a.kind==='stock'){v=(+a.sq||0)*(+a.sp||0);base=(+a.sq||0)*(+a.sb||0)||v}else if(a.kind==='bond'){v=+a.bf||0;base=v}else if(a.kind==='other'||a.kind==='watch'){base=+a.val;v=base*(1+(+a.gr||0)/100)**y}else{base=a.m2*a.ppm;v=base*(1+(+a.gr||0)/100)**y}
   const eq=v-(+a.debt||0);return{gross:v,eq,base,ch:base?(v/base-1)*100:0,usd:eq*(eur()||1.08)}}
 const eurf=v=>S.privacy?'€••••':(v<0?'-':'')+'€'+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0});
 function hold(p){
@@ -315,24 +495,222 @@ function spark(sp,up){if(!sp||sp.length<2)return'<span class="mu">–</span>';co
 function i18n(){document.documentElement.lang=S.lang==='el'?'el':'en';$('#langBtn').textContent=S.lang==='el'?'EN':'ΕΛ';
   document.querySelectorAll('[data-t]').forEach(e=>{if(!e.dataset.t)e.dataset.t=e.textContent;e.textContent=t(e.dataset.t)});
   document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp))}
+/* ---------- Freedom clock ---------- */
+Object.assign(EN,{"Αρχική":"Home","Περιουσία":"Wealth","Ελευθερία":"Freedom","Ρυθμίσεις":"Settings","Προσθήκη":"Add","Γενικά":"General","Γλώσσα":"Language","Ελληνικά ή English":"Greek or English","Κρύβει όλα τα ποσά από την οθόνη. Συντόμευση: H":"Hides every amount on screen. Shortcut: H","Εναλλαγή":"Toggle","Σενάριο τιμής":"Price scenario","Τιμές από το CoinGecko. Τα δεδομένα σου μένουν μόνο σε αυτή τη συσκευή. Δεν αποτελεί επενδυτική συμβουλή.":"Prices from CoinGecko. Your data stays on this device only. Not investment advice.","Crypto, μετρητά, χρυσός, μετοχές, ακίνητα. Όλα σε ένα νούμερο.":"Crypto, cash, gold, stocks, property. All in one number.","Ο πλούτος μετριέται σε χρόνο, όχι σε fiat.":"Wealth is measured in time, not in fiat.","Τα δεδομένα σου, όχι δικά μας.":"Your data, not ours.",
+"FREEDOM CLOCK":"FREEDOM CLOCK","χρ.":"yrs","μήν.":"mo","Πόσο καιρό θα ζούσες από όσα έχεις, χωρίς να δουλέψεις ούτε μία μέρα.":"How long you could live on what you own, without working another day.","ημέρες ελευθερίας":"days of freedom","Για πάντα ελεύθερος στα":"Free forever at","κανόνας 4%":"4% rule","Μηνιαία έξοδα (€)":"Monthly expenses (€)","Σε 1 χρόνο":"In 1 year","Σε 2 χρόνια":"In 2 years","Σε 5 χρόνια":"In 5 years","Πρόσθεσε εισοδήματα για την πρόβλεψη.":"Add income to see the projection.","Πόσο κοστίζει σε ελευθερία;":"What does it cost in freedom?","Ποσό σε $":"Amount in $","ημέρες":"days","Ξεκίνα το Freedom clock":"Start your Freedom clock","Πες μας πόσα ξοδεύεις τον μήνα και θα σου πούμε πόσα χρόνια ελευθερίας έχεις ήδη.":"Tell it what you spend each month, and it tells you how many years of freedom you already own.","Δείτε το":"Open","χρόνια ελευθερίας":"years of freedom","Για πάντα ελεύθερος":"Free forever","Υπολόγισε":"Calculate","Μένει μόνο σε αυτή τη συσκευή.":"Stays on this device only."});
+function fyrs(x){if(!isFinite(x)||x<=0)return{y:0,m:0};const y=Math.floor(x),m=Math.min(11,Math.floor((x-y)*12));return{y,m}}
+function fclock(x,cls){if(S.privacy)return`<span class="${cls}">•• <small>${t('χρ.')}</small></span>`;if(!isFinite(x))return`<span class="${cls}">∞</span>`;const{y,m}=fyrs(x);return`<span class="${cls}">${y}<small>${t('χρ.')}</small> ${m}<small>${t('μήν.')}</small></span>`}
+function renderFreedom(p,H){
+  const box=$('#freedom'),mini=$('#fmini');renderNudge(p);renderProj(p,H);if(!box)return;
+  const e=eur()||1.08,mexp=(+p.exp||0)*e,ann=mexp*12;
+  if(!ann){
+    mini.innerHTML=`<button class="card fmini" data-go="freedom"><span class="fk">${t('FREEDOM CLOCK')}</span><b>${t('Ξεκίνα το Freedom clock')}</b><span class="mu">${t('Πες μας πόσα ξοδεύεις τον μήνα και θα σου πούμε πόσα χρόνια ελευθερίας έχεις ήδη.')}</span><span class="fgo" aria-hidden="true">→</span></button>`;
+    if(box.contains(document.activeElement))return;
+    box.innerHTML=`<section class="card fz"><span class="fk">${t('FREEDOM CLOCK')}</span><h3 class="serif fzt">${t('Ξεκίνα το Freedom clock')}</h3><p class="mu">${t('Πες μας πόσα ξοδεύεις τον μήνα και θα σου πούμε πόσα χρόνια ελευθερίας έχεις ήδη.')}</p>
+      <div class="f" style="max-width:340px"><label for="fexp">${t('Μηνιαία έξοδα (€)')}</label><input id="fexp" class="in" type="number" inputmode="decimal" min="0" step="any" placeholder="1500"></div><p class="mu" style="font-size:12px;margin:0">${t('Μένει μόνο σε αυτή τη συσκευή.')}</p></section>`;return}
+  const yrsNow=H.tot>0?H.tot/ann:0,fi=ann*25,fip=Math.min(100,H.tot/fi*100),days=Math.floor(H.tot/(ann/365));
+  mini.innerHTML=`<button class="card fmini" data-go="freedom"><span class="fk">${t('FREEDOM CLOCK')}</span>${fclock(yrsNow,'fbig')}<span class="mu">${t('Πόσο καιρό θα ζούσες από όσα έχεις, χωρίς να δουλέψεις ούτε μία μέρα.')}</span><span class="gbar"><i style="width:${fip.toFixed(1)}%"></i></span><span class="fgo" aria-hidden="true">→</span></button>`;
+  if(box.contains(document.activeElement))return;
+  const inc=incMonthly(p),pj=p.pj||{save:30,ret:7,cret:25},sv=inc*pj.save/100;
+  const fut=n=>(H.tot+fvm(sv,+pj.ret,n*12))/ann;
+  box.innerHTML=`<section class="card fz">
+    <div class="fzh"><span class="fk">${t('FREEDOM CLOCK')}</span><span class="mu" style="font-size:13px">${S.privacy?'••••':days.toLocaleString('en-US')} ${t('ημέρες ελευθερίας')}</span></div>
+    ${fclock(yrsNow,'fhuge')}
+    <p class="fsub">${t('Πόσο καιρό θα ζούσες από όσα έχεις, χωρίς να δουλέψεις ούτε μία μέρα.')}</p>
+    <div class="gbar" style="margin-top:18px"><i style="width:${fip.toFixed(1)}%"></i></div>
+    <div class="grow"><span><b>${fip.toFixed(1)}%</b> · ${t('Για πάντα ελεύθερος στα')} ${usd(fi)}</span><span class="mu">${t('κανόνας 4%')}</span></div>
+    <div class="fproj">${[[1,'Σε 1 χρόνο'],[2,'Σε 2 χρόνια'],[5,'Σε 5 χρόνια']].map(([n,l])=>`<div><small>${t(l)}</small>${inc?fclock(fut(n),'fmid'):'<span class="fmid mu">–</span>'}</div>`).join('')}</div>
+    ${inc?'':`<p class="mu" style="font-size:13px;margin:10px 0 0">${t('Πρόσθεσε εισοδήματα για την πρόβλεψη.')}</p>`}
+    <div class="fcost"><label for="fspend">${t('Πόσο κοστίζει σε ελευθερία;')}</label><div class="fcr"><input id="fspend" class="in" type="number" inputmode="decimal" min="0" step="any" placeholder="${t('Ποσό σε $')}"><b id="fdays">–</b></div></div>
+    <div class="f" style="max-width:260px;margin:16px 0 0"><label for="fexp">${t('Μηνιαία έξοδα (€)')}</label><input id="fexp" class="in" type="number" inputmode="decimal" min="0" step="any" value="${esc(p.exp??'')}"></div>
+  </section>`;
+}
+document.addEventListener('input',e=>{if(e.target.id!=='fspend')return;const p=act();if(!p)return;const ann=(+p.exp||0)*(eur()||1.08)*12,v=+e.target.value||0;$('#fdays').textContent=ann&&v?'= '+Math.round(v/(ann/365)).toLocaleString('en-US')+' '+t('ημέρες'):'–'});
+window.__bvRender=()=>{try{render()}catch(e){}};
+
+/* ---------- Monero-native + onboarding + nudges ---------- */
+const XMRSVG='<svg class="xmr" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F60"/><path fill="#FFF" d="M15.97 5.235c5.985 0 10.825 4.84 10.825 10.824a11.07 11.07 0 01-.558 3.432h-3.226v-9.094l-7.04 7.04-7.04-7.04v9.094H5.704a11.07 11.07 0 01-.557-3.432c0-5.984 4.84-10.824 10.824-10.824zM14.358 19.02L16 20.635l1.613-1.614 3.051-3.08v5.72h4.547a10.806 10.806 0 01-9.24 5.192c-3.902 0-7.334-2.082-9.24-5.192h4.546v-5.72l3.08 3.08z"/></svg>';
+Object.assign(EN,{"Φτιαγμένο για το Monero community":"Built for the Monero community","Καλώς ήρθες στο vault σου.":"Welcome to your vault.","Κατέγραψε ό,τι έχεις, crypto, μετρητά, χρυσό, ακίνητα, και δες το σε χρόνια ελευθερίας.":"Track everything you own, crypto, cash, gold, property, and see it in years of freedom.","Read-only.":"Read-only.","Δεν αγγίζει ποτέ τα coins σου. Χωρίς κλειδιά, χωρίς seeds, χωρίς wallet.":"Never touches your coins. No keys, no seeds, no wallet.","Χωρίς λογαριασμό. Χωρίς KYC. Χωρίς servers.":"No account. No KYC. No servers.","Δεν υπάρχει τίποτα για εγγραφή.":"There is nothing to sign up for.","Κρυπτογραφημένο σε αυτή τη συσκευή.":"Encrypted on this device.","Μόνο εσύ έχεις τη φράση πρόσβασης.":"Only you hold the passphrase.","Φτιάξε το vault μου":"Create my vault",
+"Προστάτεψε το vault με φράση πρόσβασης.":"Protect your vault with a passphrase.","Τώρα όποιος πιάσει αυτή τη συσκευή μπορεί να το ανοίξει.":"Right now anyone holding this device can open it.","Κράτα ένα backup.":"Keep a backup.","Αν χαθεί η συσκευή, χάνεται και το vault. Κανείς δεν μπορεί να το ανακτήσει, ούτε εμείς.":"If you lose this device, your vault is gone. Nobody can recover it, not even us.","Ρύθμιση":"Set up","Αργότερα":"Later",
+"Το vault σε XMR":"Show vault in XMR","Όλη η περιουσία σου μετρημένη σε Monero.":"Your whole net worth, counted in Monero.","Ναι":"On","Όχι":"Off","Σχετικά":"About","Ανοιχτός κώδικας · AGPL-3.0":"Open source · AGPL-3.0","Δεν μπορεί να στείλει, να λάβει ή να μετακινήσει χρήματα. Δεν υπάρχει κώδικας γι' αυτό.":"It cannot send, receive or move funds. There is no code for it.",
+"Μέταλλα":"Metals","Μετοχές & ETF":"Stocks & ETFs","Ομόλογα":"Bonds","Ρολόγια":"Watches","Μέταλλο":"Metal","Χρυσός":"Gold","Ασήμι":"Silver","Μονάδα":"Unit","Γραμμάρια":"Grams","Ουγγιές (troy)":"Troy ounces","Ποσότητα":"Quantity","Premium πάνω από spot %":"Premium over spot %","Κόστος αγοράς συνολικά (€)":"Total purchase cost (€)","Τεμάχια":"Shares / units","Τιμή ανά τεμάχιο σήμερα (€)":"Price per unit today (€)","Μέση τιμή αγοράς (€)":"Average buy price (€)","Ονομαστική αξία (€)":"Face value (€)","Κουπόνι % τον χρόνο":"Coupon % per year","Ημερομηνία λήξης":"Maturity date","ασήμι":"silver","χρυσός":"gold","τεμ.":"units","λήξη":"matures","Μετοχές & ομόλογα":"Stocks & bonds",
+"Live τιμή από tokenized χρυσό/ασήμι (PAXG/KAG). Ακολουθεί πολύ κοντά το spot, δεν είναι ακριβής τιμή διαπραγμάτευσης. Το premium είναι η διαφορά λίρας/ράβδου από το spot.":"Live price from tokenized gold/silver (PAXG/KAG). It tracks spot very closely but is not an exact trading price. Premium is how much your coins or bars sell above spot.","Βάλε την τιμή με το χέρι. Χωρίς λογαριασμό σε broker και χωρίς σύνδεση με τρίτους.":"Enter the price yourself. No broker account and no third-party connection.","Βάλε την αξία σήμερα και πόσο ανεβαίνει ή πέφτει τον χρόνο το μοντέλο. Είναι εκτίμηση.":"Enter today's value and how much the model gains or loses per year. It is an estimate.","Πρόσθεσε σπίτια, οικόπεδα, αυτοκίνητα, μηχανές ή άλλα assets. Μετράνε στη συνολική περιουσία και στους στόχους.":"Add homes, land, vehicles, gold, stocks, bonds, watches or anything else. They count toward your net worth and goals."});
+function bigBal(v){const xp=P.monero&&P.monero.price;if(!(S.xmr&&xp))return usd(v);
+  const x=v/xp,s=S.privacy?'••••':x.toLocaleString('en-US',{maximumFractionDigits:x<1000?4:2});return`${s}<small> XMR</small><span class="balsub">≈ ${usd(v)}</span>`}
+function xchip(){const c=$('#xchip');if(c){const m=P.monero;c.innerHTML=m&&m.price?`${XMRSVG}<b>$${(+m.price).toFixed(2)}</b><span class="${cl(m.ch)}">${pct(m.ch)}</span>`:'';c.hidden=!(m&&m.price)}
+  document.querySelectorAll('[data-xb]').forEach(e=>e.innerHTML=XMRSVG+t('Φτιαγμένο για το Monero community'));const xb=$('#xmrBtn');if(xb){xb.textContent=S.xmr?t('Ναι'):t('Όχι');xb.classList.toggle('au',!!S.xmr)}}
+function welcome(){return`<div class="card hb wel" style="grid-column:1/-1"><span class="xbadge">${XMRSVG}${t('Φτιαγμένο για το Monero community')}</span>
+  <h1 class="serif">${t('Καλώς ήρθες στο vault σου.')}</h1><p class="mu">${t('Κατέγραψε ό,τι έχεις, crypto, μετρητά, χρυσό, ακίνητα, και δες το σε χρόνια ελευθερίας.')}</p>
+  <ul class="prom"><li><b>${t('Read-only.')}</b> ${t('Δεν αγγίζει ποτέ τα coins σου. Χωρίς κλειδιά, χωρίς seeds, χωρίς wallet.')}</li><li><b>${t('Χωρίς λογαριασμό. Χωρίς KYC. Χωρίς servers.')}</b> ${t('Δεν υπάρχει τίποτα για εγγραφή.')}</li><li><b>${t('Κρυπτογραφημένο σε αυτή τη συσκευή.')}</b> ${t('Μόνο εσύ έχεις τη φράση πρόσβασης.')}</li></ul>
+  <div class="chips"><button class="btn au" data-a="newp">${t('Φτιάξε το vault μου')}</button><button class="btn" data-a="demo">${t('Δοκίμασε με παράδειγμα')}</button></div></div>`}
+const LSG=(k)=>{try{return +localStorage.getItem(k)||0}catch(e){return 0}},LSS=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(e){}};
+function renderNudge(p){const n=$('#nudge');if(!n)return;if(!p){n.innerHTML='';return}
+  const now=Date.now(),off=k=>now-LSG('vault.nudge.'+k)<14*864e5;let h='';
+  if(!SEC.salt&&!off('enc'))h=`<div class="nudge"><span class="ni">🔒</span><div><b>${t('Προστάτεψε το vault με φράση πρόσβασης.')}</b><span>${t('Τώρα όποιος πιάσει αυτή τη συσκευή μπορεί να το ανοίξει.')}</span></div><div class="nb"><button class="btn au" data-go="settings">${t('Ρύθμιση')}</button><button class="lnk" data-nudge-x="enc">${t('Αργότερα')}</button></div></div>`;
+  else if(now-LSG('vault.lastBackup')>30*864e5&&!off('bk'))h=`<div class="nudge"><span class="ni">💾</span><div><b>${t('Κράτα ένα backup.')}</b><span>${t('Αν χαθεί η συσκευή, χάνεται και το vault. Κανείς δεν μπορεί να το ανακτήσει, ούτε εμείς.')}</span></div><div class="nb"><button class="btn au" data-go="settings">${t('Ρύθμιση')}</button><button class="lnk" data-nudge-x="bk">${t('Αργότερα')}</button></div></div>`;
+  n.innerHTML=h}
+document.addEventListener('click',e=>{
+  const x=e.target.closest('[data-nudge-x]');if(x){LSS('vault.nudge.'+x.dataset.nudgeX,Date.now());render();return}
+  if(e.target.closest('[data-a=exp]'))LSS('vault.lastBackup',Date.now());
+  if(e.target.closest('[data-xmrt]')){S.xmr=!S.xmr;persist();render()}
+});
+
+/* ---------- goal in $ / € / BTC / XMR ---------- */
+const UL={usd:'$ USD',eur:'€ EUR',btc:'₿ BTC',xmr:'ɱ XMR'};
+Object.assign(EN,{"Στόχος (προαιρετικό)":"Goal (optional)","Αναμονή τιμής…":"Waiting for price…","Ο στόχος μετράει πόσα XMR αξίζει όλη η περιουσία σου, όχι δολάρια.":"Your goal counts how much XMR your whole net worth is worth, not dollars.","Ο στόχος μετράει πόσα BTC αξίζει όλη η περιουσία σου, όχι δολάρια.":"Your goal counts how much BTC your whole net worth is worth, not dollars."});
+function gFu(u){return u==='eur'?(eur()||1.08):u==='btc'?(P.bitcoin&&P.bitcoin.price):u==='xmr'?(P.monero&&P.monero.price):1}
+function gF(p){return gFu((p&&p.gcur)||'usd')}
+function kfu(v,u,exact){if(S.privacy)return(u==='eur'?'€':u==='usd'?'$':'')+'•••'+(u==='btc'?' BTC':u==='xmr'?' XMR':'');
+  if(u==='btc'||u==='xmr'){const d=exact?(v<1?4:v<100?3:2):(v<1?3:v<10?2:v<1000?1:0);return(+v).toLocaleString('en-US',{maximumFractionDigits:d})+(u==='btc'?' BTC':' XMR')}
+  const c=u==='eur'?'€':'$';if(exact)return c+(+v).toLocaleString('en-US',{maximumFractionDigits:2});
+  return c+(v>=1e6?(v/1e6).toLocaleString('en-US',{maximumFractionDigits:2})+'M':v>=1e3?(v/1e3).toLocaleString('en-US',{maximumFractionDigits:1})+'k':v)}
+function goalHtml(p,H){
+  const g=+p.goal||0;if(!g)return`<div class="goal"><button class="lnk" data-a="editp">${t('+ Βάλε στόχο (π.χ. $1.000.000)')}</button></div>`;
+  const u=p.gcur||'usd',f=gF(p);if(!f)return`<div class="goal mu">${t('Αναμονή τιμής…')}</div>`;
+  const K=v=>kfu(v,u);
+  if(!p.ms&&H.tot>0&&!SEC.locked){p.ms=autoMs(H.tot/f,g);persist(p)}
+  const L=msOf(p),tot=H.tot/f;p.reached=p.reached||{};
+  if(live==='on')for(const m of L)if(tot>=m&&!p.reached[m]){p.reached[m]=today();persist(p);toast(t('Milestone πιάστηκε')+': '+K(m))}
+  const nx=L.find(m=>m>tot),pv=[0,...L].filter(m=>m<=tot).pop()||0,svm=savings(p),mo=svm>0?svm:(p.dca||[]).reduce((s,x)=>s+perMonth(x),0);
+  const note=u==='xmr'?`<p class="mu gnote">${t('Ο στόχος μετράει πόσα XMR αξίζει όλη η περιουσία σου, όχι δολάρια.')}</p>`:u==='btc'?`<p class="mu gnote">${t('Ο στόχος μετράει πόσα BTC αξίζει όλη η περιουσία σου, όχι δολάρια.')}</p>`:'';
+  const lad=`<div class="lad">${L.map(m=>`<span class="${m<=tot?'done':m===nx?'nx':''}" title="${esc(p.reached[m]||'')}">${m<=tot?'✓ ':''}${K(m)}</span>`).join('')}</div>`;
+  if(!nx)return`<div class="goal"><div class="gbar"><i style="width:100%"></i></div><div class="grow"><b style="color:var(--au)">${t('Όλα τα milestones πιάστηκαν')}</b></div>${lad}${note}</div>`;
+  const pr=Math.max(0,Math.min(100,(tot-pv)/(nx-pv)*100));
+  return`<div class="goal"><div class="grow" style="margin:0 0 8px"><span>${t('Επόμενο milestone')} <b style="color:var(--au)">${K(nx)}</b></span><span class="mu">${t('Τελικός στόχος')} ${K(g)} · ${(Math.min(100,tot/g*100)).toFixed(1)}% ${t('εκεί')}</span></div>
+    <div class="gbar"><i style="width:${pr.toFixed(2)}%"></i></div>
+    <div class="grow"><span><b style="color:var(--au)">${pr.toFixed(1)}%</b> <span class="mu">${t('του επόμενου milestone')}</span></span><span class="mu">${t('λείπουν')} ${kfu(nx-tot,u,1)} · ${t('χρειάζεται')} ×${tot?(nx/tot).toFixed(2):'–'}${mo>0?` · ~${Math.ceil((nx-tot)*f/mo)} ${svm>0?t('μήνες με τις αποταμιεύσεις σου'):t('μήνες με το DCA σου')}`:''}</span></div>${lad}${note}</div>`;
+}
+document.addEventListener('change',e=>{if(e.target.id!=='pgu')return;const i=$('#pg'),D={usd:1000000,eur:1000000,btc:10,xmr:1000};if(!i.value||Object.values(D).includes(+i.value))i.value=D[e.target.value];const m=$('#pm');if(m)m.value=''});
+
+/* ---------- Wealth projection engine (runs on this device, no AI) ---------- */
+Object.assign(EN,{"ΠΡΟΒΛΕΨΗ ΠΕΡΙΟΥΣΙΑΣ":"WEALTH PROJECTION","Πού θα είσαι σε 1, 2, 5 και 10 χρόνια":"Where you will be in 1, 2, 5 and 10 years","Σε σημερινά χρήματα, μετά τον πληθωρισμό.":"In today's money, after inflation.","Απαισιόδοξο":"Bear","Βασικό":"Base","Αισιόδοξο":"Bull","χρόνια ελευθερίας σε 10 χρόνια":"years of freedom in 10 years","Ο πληθωρισμός τρώει":"Inflation eats","από την αξία σε 10 χρόνια.":"of the value over 10 years.","Υποθέσεις":"Assumptions","Πληθωρισμός %":"Inflation %","Crypto %/χρόνο":"Crypto %/year","Μετοχές %/χρόνο":"Stocks %/year","Χρυσός & ασήμι %/χρόνο":"Gold & silver %/year","Υπολογίζεται σε αυτή τη συσκευή, χωρίς AI και χωρίς να στέλνεται τίποτα. Υποθέσεις, όχι προβλέψεις. Δεν αποτελεί επενδυτική συμβουλή.":"Calculated on this device, with no AI and nothing sent anywhere. Assumptions, not predictions. Not investment advice.","Θερμόμετρο αγοράς":"Market thermometer","πάνω από τον μέσο όρο 200 ημερών":"above its 200-day average","κάτω από τον μέσο όρο 200 ημερών":"below its 200-day average","Ζεστό":"Hot","Ουδέτερο":"Neutral","Κρύο":"Cold","Πρόσθεσε έξοδα στο Freedom clock για να δεις και τα χρόνια ελευθερίας.":"Add your monthly expenses to the Freedom clock to see years of freedom too.","Οι αποταμιεύσεις σου":"Your savings","τον μήνα επενδύονται με":"per month, invested at"});
+const PJD={inf:3,cr:12,st:7,gd:4};
+function projClasses(p,H){const pa={...PJD,...(p.pa||{})},C=[];
+  const cry=H.bal-H.stab;if(cry>0)C.push({v:cry,r:[pa.cr-25,pa.cr,pa.cr+25]});
+  if(H.stab+H.cash>0)C.push({v:H.stab+H.cash,r:[0,0,0]});
+  for(const a of H.al){const v=Math.max(0,a.usd);if(!v)continue;let r;
+    if(a.kind==='stock')r=[pa.st-5,pa.st,pa.st+4];else if(a.kind==='metal')r=[pa.gd-4,pa.gd,pa.gd+4];else if(a.kind==='bond'){const c=+a.bc||3;r=[c,c,c]}
+    else if(a.kind==='vehicle'){const d=-(+a.dep||0);r=[d,d,d]}else{const g=+a.gr||0;r=[g-3,g,g+3]}
+    C.push({v,r})}
+  return{C,pa}}
+function projValue(C,sv,ret,s,n,inf){let tot=0;for(const c of C)tot+=c.v*(1+c.r[s]/100)**n;tot+=fvm(sv,ret,n*12);return tot/(1+inf/100)**n}
+let SMA={};async function loadSMA(){if(!mcp||SMA._busy||SMA._done)return;SMA._busy=true;const day=new Date().toISOString().slice(0,10);
+  for(const id of ['bitcoin','monero','pax-gold']){try{let c=null;try{c=JSON.parse(sessionStorage.getItem('vault.sma.'+id))}catch(e){}
+    if(!c||c.day!==day){const res=await mcp.callTool('CoinGecko','get-coin-market-chart',{id,days:200});let pl=res&&res.payload!==undefined?res.payload:res;if(typeof pl==='string')pl=JSON.parse(pl);
+      const pr=(pl.prices||[]).map(Number).filter(x=>x>0);if(pr.length<150)continue;c={day,sma:pr.reduce((a,b)=>a+b,0)/pr.length};try{sessionStorage.setItem('vault.sma.'+id,JSON.stringify(c))}catch(e){}}
+    SMA[id]=c.sma}catch(e){}}
+  SMA._busy=false;SMA._done=true;if(Object.keys(SMA).some(k=>!k.startsWith('_')))render()}
+function thermo(){const R=[['bitcoin','BTC'],['monero','XMR'],['pax-gold','Gold']].map(([id,n])=>{const s=SMA[id],px=P[id]&&P[id].price;if(!s||!px)return'';const d=(px/s-1)*100;
+    const st=d>25?['hot',t('Ζεστό')]:d<-10?['cold',t('Κρύο')]:['neu',t('Ουδέτερο')];return`<div class="th ${st[0]}"><b>${n}</b><span>${d>=0?'+':''}${d.toFixed(0)}% ${t(d>=0?'πάνω από τον μέσο όρο 200 ημερών':'κάτω από τον μέσο όρο 200 ημερών')}</span><i>${st[1]}</i></div>`}).join('');
+  return R?`<div class="thermo"><h4>${t('Θερμόμετρο αγοράς')} <small class="mu">SMA200</small></h4>${R}</div>`:''}
+function renderProj(p,H){const box=$('#wproj');if(!box)return;if(!p||H.tot<=0){box.innerHTML='';return}if(box.contains(document.activeElement))return;
+  loadSMA();
+  const{C,pa}=projClasses(p,H),inc=incMonthly(p),pj=p.pj||{save:30,ret:7,cret:25},sv=inc*pj.save/100,ann=(+p.exp||0)*(eur()||1.08)*12,Y=[1,2,5,10],ret=[+pj.ret-4,+pj.ret,+pj.ret+3];
+  const val=(s,n)=>projValue(C,sv,ret[s],s,n,pa.inf),cols=[['Απαισιόδοξο','bear'],['Βασικό','base'],['Αισιόδοξο','bull']];
+  const eat=(1-1/(1+pa.inf/100)**10)*100;
+  box.innerHTML=`<section class="card sec wp"><span class="fk">${t('ΠΡΟΒΛΕΨΗ ΠΕΡΙΟΥΣΙΑΣ')}</span><h3 class="serif wpt">${t('Πού θα είσαι σε 1, 2, 5 και 10 χρόνια')}</h3><p class="mu" style="margin:0 0 14px;font-size:14px">${t('Σε σημερινά χρήματα, μετά τον πληθωρισμό.')}${sv>0?` ${t('Οι αποταμιεύσεις σου')} (${usd(sv)}) ${t('τον μήνα επενδύονται με')} ${esc(pj.ret)}%.`:''}</p>
+    <div class="scroll"><table class="wpt2"><thead><tr><th></th>${cols.map(([l,c])=>`<th class="${c}">${t(l)}</th>`).join('')}</tr></thead><tbody>
+    ${Y.map(n=>`<tr><td>${n} ${t(n===1?'χρόνος':'χρόνια')}</td>${cols.map((_,s)=>`<td class="${cols[s][1]}"><b>${kfu(val(s,n),'usd')}</b>${ann?`<small>${fclock(val(s,n)/ann,'fsm')}</small>`:''}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    ${ann?'':`<p class="mu" style="font-size:13px;margin:8px 0 0">${t('Πρόσθεσε έξοδα στο Freedom clock για να δεις και τα χρόνια ελευθερίας.')}</p>`}
+    <p class="weat">🔥 ${t('Ο πληθωρισμός τρώει')} <b>${eat.toFixed(0)}%</b> ${t('από την αξία σε 10 χρόνια.')}</p>
+    ${thermo()}
+    <details class="wpa"><summary>${t('Υποθέσεις')}</summary><div class="wpag">
+      ${[['xinf','Πληθωρισμός %',pa.inf],['xcr','Crypto %/χρόνο',pa.cr],['xst','Μετοχές %/χρόνο',pa.st],['xgd','Χρυσός & ασήμι %/χρόνο',pa.gd]].map(([id,l,v])=>`<div class="f"><label for="${id}">${t(l)}</label><input id="${id}" class="in" type="number" inputmode="decimal" step="0.5" value="${esc(v)}"></div>`).join('')}
+    </div></details>
+    <p class="mu" style="font-size:12px;margin:12px 0 0">${t('Υπολογίζεται σε αυτή τη συσκευή, χωρίς AI και χωρίς να στέλνεται τίποτα. Υποθέσεις, όχι προβλέψεις. Δεν αποτελεί επενδυτική συμβουλή.')}</p></section>`}
+Object.assign(EN,{"χρόνος":"year","χρόνια":"years"});
+document.addEventListener('change',e=>{const m={xinf:'inf',xcr:'cr',xst:'st',xgd:'gd'}[e.target.id];if(!m)return;const p=act();if(!p)return;p.pa={...PJD,...(p.pa||{}),[m]:+e.target.value||0};persist(p);e.target.blur();render()});
+
+/* ---------- Bitcoin mode / Monero mode ---------- */
+const BTCSVG='<svg class="xmr" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" d="M23.189 14.02c.314-2.096-1.283-3.223-3.465-3.975l.708-2.84-1.728-.43-.69 2.765c-.454-.114-.92-.22-1.385-.326l.695-2.783L15.596 6l-.708 2.839c-.376-.086-.746-.17-1.104-.26l.002-.009-2.384-.595-.46 1.846s1.283.294 1.256.312c.7.175.826.638.805 1.006l-.806 3.235c.048.012.11.03.18.057l-.183-.045-1.13 4.532c-.086.212-.303.531-.793.41.018.025-1.256-.313-1.256-.313l-.858 1.978 2.25.561c.418.105.828.215 1.231.318l-.715 2.872 1.727.43.708-2.84c.472.127.93.245 1.378.357l-.706 2.828 1.728.43.715-2.866c2.948.558 5.164.333 6.097-2.333.752-2.146-.037-3.385-1.588-4.192 1.13-.26 1.98-1.003 2.207-2.538zm-3.95 5.538c-.533 2.147-4.148.986-5.32.695l.95-3.805c1.172.293 4.929.872 4.37 3.11zm.535-5.569c-.487 1.953-3.495.96-4.47.717l.86-3.45c.975.243 4.118.696 3.61 2.733z"/></svg>';
+Object.assign(EN,{"Κώδικας στο GitHub":"Source on GitHub","Αναφορά bug":"Report a bug","Είμαι":"I am","Η εφαρμογή προσαρμόζεται σε σένα.":"The app adapts to you.","Όλα τα assets":"All assets","Δείξε την περιουσία σε":"Show my wealth in","Το μεγάλο νούμερο στην αρχική.":"The big number on Home.","Φτιαγμένο για Bitcoiners & Moneroans":"Built for Bitcoiners & Moneroans","Φτιαγμένο για Bitcoiners":"Built for Bitcoiners","Τι είσαι;":"What are you?","Moscow time":"Moscow time","sats ανά $1":"sats per $1","Halving":"Halving","~ημέρες, εκτίμηση":"~days, estimate"});
+const DEN=()=>S.denom||(S.xmr?'xmr':S.mode==='btc'?'sats':S.mode==='xmr'?'xmr':'fiat');
+function defGU(){return S.mode==='btc'?'btc':S.mode==='xmr'?'xmr':'usd'}
+function defGoal(){return S.mode==='btc'?'1':S.mode==='xmr'?'1000':'1000000'}
+const HALVING=Date.UTC(2028,3,17);
+bigBal=function(v){const d=DEN();
+  if(d==='xmr'&&P.monero&&P.monero.price){const x=v/P.monero.price,s=S.privacy?'••••':x.toLocaleString('en-US',{maximumFractionDigits:x<1000?4:2});return`${s}<small> XMR</small><span class="balsub">≈ ${usd(v)}</span>`}
+  if(d==='sats'&&P.bitcoin&&P.bitcoin.price){const b=v/P.bitcoin.price;if(S.privacy)return`••••<small> sats</small>`;
+    return b<1?`${Math.round(b*1e8).toLocaleString('en-US')}<small> sats</small><span class="balsub">≈ ${usd(v)}</span>`:`<small class="bsym">₿</small>${b.toLocaleString('en-US',{maximumFractionDigits:4})}<span class="balsub">≈ ${usd(v)} · ${Math.round(b*1e8).toLocaleString('en-US')} sats</span>`}
+  return usd(v)};
+xchip=(function(orig){return function(){S.mode='xmr';orig();
+  document.documentElement.dataset.mode=S.mode||'';
+  const c=$('#xchip'),btc=P.bitcoin;
+  if(c&&S.mode==='btc'&&btc&&btc.price){const mt=Math.round(1e8/btc.price),hd=Math.max(0,Math.ceil((HALVING-Date.now())/864e5));
+    c.innerHTML=`${BTCSVG}<b>$${Math.round(btc.price).toLocaleString('en-US')}</b><span title="${t('Moscow time')}: ${t('sats ανά $1')}">🕰 ${mt.toLocaleString('en-US')}</span><span title="${t('Halving')} · ${t('~ημέρες, εκτίμηση')}">⛏ ${hd}d</span>`;c.hidden=false}
+  const lbl=S.mode==='btc'?t('Φτιαγμένο για Bitcoiners'):S.mode==='xmr'?t('Φτιαγμένο για το Monero community'):t('Φτιαγμένο για Bitcoiners & Moneroans'),ic=S.mode==='btc'?BTCSVG:S.mode==='xmr'?XMRSVG:BTCSVG+XMRSVG;
+  document.querySelectorAll('[data-xb]').forEach(e=>e.innerHTML=ic+lbl);
+  document.querySelectorAll('button[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===(S.mode||'')));
+  document.querySelectorAll('[data-denom]').forEach(b=>b.classList.toggle('on',b.dataset.denom===DEN()));}})(xchip);
+welcome=function(){const lbl=S.mode==='btc'?t('Φτιαγμένο για Bitcoiners'):S.mode==='xmr'?t('Φτιαγμένο για το Monero community'):t('Φτιαγμένο για Bitcoiners & Moneroans');
+  return`<div class="card hb wel" style="grid-column:1/-1"><span class="xbadge" data-xb>${S.mode==='xmr'?XMRSVG:BTCSVG+(S.mode==='btc'?'':XMRSVG)}${lbl}</span>
+  <h1 class="serif">${t('Καλώς ήρθες στο vault σου.')}</h1><p class="mu">${t('Κατέγραψε ό,τι έχεις, crypto, μετρητά, χρυσό, ακίνητα, και δες το σε χρόνια ελευθερίας.')}</p>
+  <div class="wmode"><b>${t('Τι είσαι;')}</b><div class="segm"><button data-mode="btc" class="${S.mode==='btc'?'on':''}">${BTCSVG}Bitcoiner</button><button data-mode="xmr" class="${S.mode==='xmr'?'on':''}">${XMRSVG}Moneroan</button><button data-mode="all" class="${S.mode==='all'?'on':''}">${t('Όλα τα assets')}</button></div></div>
+  <ul class="prom"><li><b>${t('Read-only.')}</b> ${t('Δεν αγγίζει ποτέ τα coins σου. Χωρίς κλειδιά, χωρίς seeds, χωρίς wallet.')}</li><li><b>${t('Χωρίς λογαριασμό. Χωρίς KYC. Χωρίς servers.')}</b> ${t('Δεν υπάρχει τίποτα για εγγραφή.')}</li><li><b>${t('Κρυπτογραφημένο σε αυτή τη συσκευή.')}</b> ${t('Μόνο εσύ έχεις τη φράση πρόσβασης.')}</li></ul>
+  <div class="chips"><button class="btn au" data-a="newp">${t('Φτιάξε το vault μου')}</button><button class="btn" data-a="demo">${t('Δοκίμασε με παράδειγμα')}</button></div></div>`};
+document.addEventListener('click',e=>{const m=e.target.closest('button[data-mode]');if(m){S.mode=m.dataset.mode;S.denom='';S.xmr=false;persist();render();return}
+  const d=e.target.closest('[data-denom]');if(d){S.denom=d.dataset.denom;S.xmr=false;persist();render()}});
+
+/* ---------- Strictly built for Monero ---------- */
+S.mode='xmr';
+welcome=function(){return`<div class="card hb wel" style="grid-column:1/-1"><span class="xbadge" data-xb>${XMRSVG}${t('Φτιαγμένο για το Monero community')}</span>
+  <h1 class="serif">${t('Καλώς ήρθες στο vault σου.')}</h1><p class="mu">${t('Κατέγραψε ό,τι έχεις, crypto, μετρητά, χρυσό, ακίνητα, και δες το σε χρόνια ελευθερίας.')}</p>
+  <ul class="prom"><li><b>${t('Read-only.')}</b> ${t('Δεν αγγίζει ποτέ τα coins σου. Χωρίς κλειδιά, χωρίς seeds, χωρίς wallet.')}</li><li><b>${t('Χωρίς λογαριασμό. Χωρίς KYC. Χωρίς servers.')}</b> ${t('Δεν υπάρχει τίποτα για εγγραφή.')}</li><li><b>${t('Κρυπτογραφημένο σε αυτή τη συσκευή.')}</b> ${t('Μόνο εσύ έχεις τη φράση πρόσβασης.')}</li></ul>
+  <div class="chips"><button class="btn au" data-a="newp">${t('Φτιάξε το vault μου')}</button><button class="btn" data-a="demo">${t('Δοκίμασε με παράδειγμα')}</button></div></div>`};
+
+/* ---------- Dec 15: one clean layout for everyone ($ first, then €, ₿, XMR) ---------- */
+Object.assign(EN,{"Σύνολο σε USD":"Total in USD","Σύνολο σε EUR":"Total in EUR","Σύνολο σε BTC":"Total in BTC","Σύνολο σε XMR":"Total in XMR","του επόμενου milestone":"of next milestone","εκεί":"there",
+"Bitcoiner και υποστηρικτής του Monero. Δύο κοινότητες, ένας αγώνας: οικονομική ιδιωτικότητα.":"Bitcoiner and Monero supporter. Two communities, one fight: financial privacy.",
+"Τρέχουσα αξία σήμερα (€)":"Current value today (€)","Προαιρετικό. Αν την ξέρεις, π.χ. από αγγελία για κάτι ίδιο, γράψ' την και ο υπολογισμός συνεχίζει από εκεί.":"Optional. If you know it, for example from a listing for something similar, enter it and the estimate continues from there.",
+"Ενδεικτικά, όχι εκτίμηση αγοράς:":"Rough guide, not a market valuation:","Σπίτια +2 έως +4% τον χρόνο · Αυτοκίνητα −10 έως −15% · Μηχανές −8 έως −12% · Ρολόγια 0 έως +5%":"Homes +2 to +4% a year · Cars −10 to −15% · Motorbikes −8 to −12% · Watches 0 to +5%","Μισθός":"Salary"});
+document.documentElement.dataset.theme='dark';
+bigBal=function(v){return usd(v)};
+defGU=function(){return'usd'};defGoal=function(){return'1000000'};
+xchip=(function(orig){return function(){orig();const c=$('#xchip');if(c){c.hidden=true;c.innerHTML=''}}})(xchip);
+assetModal=(function(orig){return function(id){orig(id);const kf=$('#kf');if(!kf||$('#acur'))return;
+  kf.insertAdjacentHTML('beforeend',`<div class="f" data-k="home land vehicle other watch"><label for="acur">${t('Τρέχουσα αξία σήμερα (€)')}</label><input id="acur" class="in" type="number" inputmode="decimal" step="any" min="0"><small class="mu" style="font-size:12px">${t('Προαιρετικό. Αν την ξέρεις, π.χ. από αγγελία για κάτι ίδιο, γράψ\' την και ο υπολογισμός συνεχίζει από εκεί.')}</small></div>
+  <p class="mu" data-k="home land vehicle other watch" style="font-size:12px;margin:4px 0 0">${t('Ενδεικτικά, όχι εκτίμηση αγοράς:')} ${t('Σπίτια +2 έως +4% τον χρόνο · Αυτοκίνητα −10 έως −15% · Μηχανές −8 έως −12% · Ρολόγια 0 έως +5%')}</p>`)}})(assetModal);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a=saveasset]');if(!b)return;const c=+(($('#acur')||{}).value)||0;if(!(c>0))return;const kf=$('#kf');if(!kf)return;const k=kf.dataset.kind;
+  if(k==='home'||k==='land'){const m2=+$('#am').value||0;if(m2>0)$('#ap').value=+(c/m2).toFixed(2)}
+  else if(k==='vehicle'){$('#vp').value=c;$('#vd').value=today()}
+  else if(k==='other'||k==='watch'){$('#oval').value=c}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a=demo]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
+  const ago=d=>{const x=new Date(Date.now()-d*864e5);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')},ex=t('παράδειγμα');
+  const np={id:uid(),name:'My vault',goal:1000000,gcur:'usd',manual:{},created:Date.now(),exp:1500,
+    tx:[{id:uid(),coin:'bitcoin',sym:'btc',name:'Bitcoin',type:'buy',qty:1.2,price:38000,ts:Date.now(),note:ex},{id:uid(),coin:'monero',sym:'xmr',name:'Monero',type:'buy',qty:100,price:180,ts:Date.now(),note:ex}],
+    cash:[{id:uid(),label:'Bank',amt:1000,cur:'USD'}],inc:[{id:uid(),name:t('Μισθός'),amt:3000,cur:'EUR'}],
+    assets:[{id:uid(),kind:'home',name:'Apartment',area:'City centre',m2:95,ppm:2791.42,gr:3,since:today(),debt:0},
+      {id:uid(),kind:'metal',name:'Gold',mt:'gold',mu:'g',mw:250,mp:0,mb:22000,since:today(),debt:0}
+      ]};
+  S.portfolios.push(np);S.active=np.id;persist(np);render();watchPrices()},true);
+function coinAv(sym,sz){const s=String(sym||'').toLowerCase(),w=sz||32;const svg=s==='btc'?BTCSVG:s==='xmr'?XMRSVG:'';return svg?`<i class="av avl" style="width:${w}px;height:${w}px;background:none">${svg}</i>`:''}
+
+/* compact cash card: the add form opens on demand once there is cash */
+Object.assign(EN,{"Πρόσθεσε μετρητά":"Add cash"});
+new MutationObserver(()=>{const c=$('#cash');if(!c)return;const box=c.parentElement,fm=box&&box.querySelector('.cf');if(!fm)return;const has=!!c.querySelector('.cr'),open=fm.dataset.open==='1';
+  const want=has&&!open?'none':'';if(fm.style.display!==want)fm.style.display=want;
+  let bt=box.querySelector('.addcash');if(has&&!open&&!bt)c.insertAdjacentHTML('afterend',`<button class="lnk addcash" data-a="opencash" style="margin-top:10px">+ ${t('Πρόσθεσε μετρητά')}</button>`);else if((!has||open)&&bt)bt.remove()}).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a=opencash]');if(!b)return;e.stopImmediatePropagation();const fm=b.parentElement.querySelector('.cf');if(fm){fm.dataset.open='1';fm.style.display=''}b.remove()},true);
+
 function render(){i18n();
   $('#lk').classList.toggle('on',!!SEC.locked);$('#lockBtn').hidden=!(SEC.salt&&!SEC.locked);
   document.documentElement.classList.toggle('priv',S.privacy);
-  $('#privBtn').textContent=S.privacy?t('Εμφάνιση ποσών'):t('Απόκρυψη ποσών');
+  {const pb=$('#privBtn');pb.innerHTML=S.privacy?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.2-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';pb.setAttribute('aria-label',S.privacy?t('Εμφάνιση ποσών'):t('Απόκρυψη ποσών'));pb.classList.toggle('on',!!S.privacy)}
   const lv=$('#live');lv.innerHTML=live==='on'?`<i class="dot on"></i>Live · ${esc(new Date(stamp).toLocaleTimeString(S.lang==='el'?'el-GR':'en-GB',{hour:'2-digit',minute:'2-digit'}))}`:live==='off'?'<i class="dot"></i>'+t('Χωρίς live τιμές (σύνδεσε CoinGecko)'):live==='err'?'<i class="dot"></i>'+t('Σφάλμα τιμών, ξαναδοκιμάζει'):'<i class="dot"></i>'+t('Φόρτωση…');
-  $('#tabs').innerHTML=S.portfolios.map(p=>`<button class="tab ${p.id===act()?.id?'on':''}" data-a="tab" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('')+`<button class="tab" data-a="newp">${t('+ Νέο portfolio')}</button>`;
+  xchip();$('#tabs').innerHTML=S.portfolios.map(p=>`<button class="tab ${p.id===act()?.id?'on':''}" data-a="tab" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('')+`<button class="tab" data-a="newp">${t('+ Νέο portfolio')}</button>`;
   const p=act();
-  if(!p){$('#hero').innerHTML=`<div class="card hb empty" style="grid-column:1/-1"><h1 class="serif" style="margin:0 0 8px;font-size:40px">${t('Το θησαυροφυλάκιο είναι άδειο')}</h1><p class="mu">${t('Φτιάξε το πρώτο σου portfolio και πρόσθεσε τα coins σου με ποσότητα και τιμή αγοράς.')}</p><div class="chips" style="justify-content:center;margin-top:16px"><button class="btn au" data-a="newp">${t('Νέο portfolio')}</button><button class="btn" data-a="demo">${t('Δοκίμασε με παράδειγμα')}</button></div></div>`;
-    $('#stats').innerHTML='';$('#tbl').innerHTML='';$('#cash').innerHTML='';$('#ctot').textContent='';$('#cnt').textContent='';$('#sim').innerHTML='';$('#dca').innerHTML='';$('#bt').innerHTML='';$('#assets').innerHTML='';$('#atot').textContent='';$('#inc').innerHTML='';$('#proj').innerHTML='';$('#itot').textContent='';drawHist();return}
+  if(!p){$('#hero').innerHTML=`${welcome()}`;
+    $('#stats').innerHTML='';$('#tbl').innerHTML='';$('#cash').innerHTML='';$('#ctot').textContent='';$('#cnt').textContent='';$('#sim').innerHTML='';$('#dca').innerHTML='';$('#bt').innerHTML='';$('#assets').innerHTML='';$('#atot').textContent='';$('#inc').innerHTML='';$('#proj').innerHTML='';$('#itot').textContent='';$('#freedom').innerHTML='';$('#fmini').innerHTML='';$('#wproj').innerHTML='';$('#nudge').innerHTML='';drawHist();return}
   const H=hold(p),g=+p.goal||0,gp=g?Math.min(100,H.tot/g*100):0;
   const segs=H.L.filter(h=>h.val>0).slice(0,7);const rest=H.L.slice(7).reduce((s,h)=>s+h.val,0);
   const parts=segs.map((h,i)=>({n:String(h.sym).toUpperCase(),v:h.val,c:COLS[i]}));if(rest>0)parts.push({n:t('Λοιπά'),v:rest,c:COLS[7]});if(H.cash>0)parts.push({n:'Cash',v:H.cash,c:'light-dark(#9a9a9a,#e8e8e8)'});
-  [['home land','Ακίνητα','#c9b7a3'],['vehicle','Οχήματα','#7d8590'],['other','Assets','#a37fd1']].forEach(([k,n,c])=>{const v=H.al.filter(a=>k.split(' ').includes(a.kind)).reduce((s,a)=>s+Math.max(0,a.usd),0);if(v>0)parts.push({n:t(n),v,c})});
+  [['home land','Ακίνητα','#c9b7a3'],['vehicle','Οχήματα','#7d8590'],['metal','Μέταλλα','#d4af37'],['stock bond','Μετοχές & ομόλογα','#5aa9ff'],['other watch','Assets','#a37fd1']].forEach(([k,n,c])=>{const v=H.al.filter(a=>k.split(' ').includes(a.kind)).reduce((s,a)=>s+Math.max(0,a.usd),0);if(v>0)parts.push({n:t(n),v,c})});
   let off=0;const C=2*Math.PI*52;
   const donut=`<svg viewBox="0 0 140 140" width="150" height="150"><circle cx="70" cy="70" r="52" fill="none" stroke="var(--pn2)" stroke-width="18"/>${H.tot>0?parts.map(s=>{const l=s.v/H.tot*C,o=`<circle cx="70" cy="70" r="52" fill="none" stroke="${s.c}" stroke-width="18" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=l;return o}).join(''):''}<text x="70" y="66" text-anchor="middle" font-size="11" fill="var(--mu)">assets</text><text x="70" y="86" text-anchor="middle" font-size="22" font-weight="600" fill="var(--ink)">${H.L.length}</text></svg>`;
   $('#hero').innerHTML=`<div class="card hb">
     <div class="pname"><h1 class="serif">${esc(p.name)}</h1><button class="lnk" data-a="editp">${t('Επεξεργασία')}</button></div>
-    <div class="bal">${usd(H.tot)}</div>
+    <div class="bal">${bigBal(H.tot)}</div>
     <div style="font-size:17px"><span class="${cl(H.d24)}">${sgn(H.d24)} · ${pct(H.bal-H.d24?H.d24/(H.bal-H.d24)*100:0)}</span> <span class="mu">${t('τελευταίες 24ω')}</span></div>
     ${H.cash>0||H.al.length?`<div class="mu" style="font-size:14px;margin-top:6px">Crypto ${usd(H.bal)} · Cash ${usd(H.cash)}${H.al.length?` · ${t('Assets')} ${usd(H.real)}`:''}</div>`:''}
     <div class="cv">${conv(H.tot)}</div>
@@ -350,7 +728,7 @@ function render(){i18n();
   $('#cash').innerHTML=H.cl.map(c=>`<div class="cr"><span style="overflow:hidden;text-overflow:ellipsis">${esc(c.label||'Cash')}</span><b>${S.privacy?'••••':(c.cur==='EUR'?'€':'$')+(+c.amt).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</b><span class="mu">${c.cur==='EUR'?'≈ '+usd(c.usd):''}</span><button class="ib" data-a="delcash" data-id="${esc(c.id)}" title="${t('Διαγραφή')}">×</button></div>`).join('')||'<p class="mu" style="margin:0;font-size:14px">'+t('Πρόσθεσε μετρητά ή χρήματα στην τράπεζα. Μετράνε στη συνολική αξία και στον στόχο.')+'</p>';
   $('#tbl').innerHTML=H.L.length?`<table><thead><tr><th>#</th><th>${t('Όνομα')}</th><th>${t('Τιμή')}</th><th>${t('24ω')}</th><th>${t('7η')}</th><th>${t('7 ημέρες')}</th><th>${t('Θέση')}</th><th>${t('Μ.Τ. αγοράς')}</th><th>PnL</th><th></th></tr></thead><tbody>${H.L.map(h=>`<tr data-a="coin" data-id="${esc(h.coin)}">
     <td class="mu">${h.rank??'–'}</td>
-    <td><div class="coin"><i class="av" style="background:${avc(h.sym)}">${esc(String(h.sym).slice(0,3).toUpperCase())}</i><span>${esc(h.name)}<small>${esc(h.sym)}</small></span></div></td>
+    <td><div class="coin">${coinAv(h.sym)||`<i class="av" style="background:${avc(h.sym)}">${esc(String(h.sym).slice(0,3).toUpperCase())}</i>`}<span>${esc(h.name)}<small>${esc(h.sym)}</small></span></div></td>
     <td>${usd(h.px,1)}${h.live?'':'<div class="mu" style="font-size:11px">'+t('χειροκίνητη')+'</div>'}</td>
     <td class="${cl(h.ch)}">${h.live?pct(h.ch):'–'}</td><td class="${cl(h.d7)}">${pct(h.d7)}</td>
     <td>${spark(h.sp,h.d7>=0)}</td>
@@ -359,13 +737,13 @@ function render(){i18n();
     <td class="${cl(h.pnl)}">${sgn(h.pnl)}<div style="font-size:13px">${pct(h.pp)}</div></td>
     <td><button class="ib" data-a="addc" data-id="${esc(h.coin)}" title="${t('Νέα συναλλαγή')}">+</button></td></tr>`).join('')}</tbody></table>`
     :`<div class="empty"><p class="mu">${t('Δεν έχεις θέσεις σε αυτό το portfolio.')}</p><button class="btn au" data-a="add">${t('+ Πρόσθεσε το πρώτο coin')}</button></div>`;
-  renderSim(p,H);renderDca(p,H);renderAssets(p,H);renderInc(p,H);drawHist();
+  renderSim(p,H);renderDca(p,H);renderAssets(p,H);renderInc(p,H);renderFreedom(p,H);drawHist();
 }
 
 function conv(b){
   const m=(x,d)=>S.privacy?'••••':x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
   const e=P['euro-coin'],bt=P.bitcoin,xm=P.monero;
-  return[[t('Δολάριο'),'$'+m(b,2)],[t('Ευρώ'),e&&e.price?'€'+m(b/e.price,2):'–'],['Bitcoin',bt&&bt.price?'₿ '+m(b/bt.price,b/bt.price<1?6:4):'–'],['Monero',xm&&xm.price?m(b/xm.price,4)+' XMR':'–']]
+  return[[t('Σύνολο σε USD'),'$'+m(b,2)],[t('Σύνολο σε EUR'),e&&e.price?'€'+m(b/e.price,2):'–'],[t('Σύνολο σε BTC'),bt&&bt.price?'₿ '+m(b/bt.price,b/bt.price<1?6:4):'–'],[t('Σύνολο σε XMR'),xm&&xm.price?m(b/xm.price,2)+' XMR':'–']]
     .map(([l,v])=>`<div><small>${l}</small><b title="${esc(v)}">${esc(v)}</b></div>`).join('');
 }
 const FR={weekly:'Κάθε εβδομάδα',biweekly:'Κάθε 2 εβδομάδες',monthly:'Κάθε μήνα'};
@@ -422,8 +800,8 @@ let secMsg='';
 function renderSec(){
   const lo=!!S.localOnly;
   $('#secp').innerHTML=`<div><h4>${t('Πού μένουν τα δεδομένα')}</h4>
-    <div class="seg" style="grid-template-columns:minmax(0,1fr)"><button class="${lo?'':'on'}" data-a="store" data-v="cloud">${t('Cloud sync (ιδιωτικό στον λογαριασμό σου)')}</button><button class="${lo?'on':''}" data-a="store" data-v="local">${t('Μόνο σε αυτή τη συσκευή')}</button></div>
-    <p>${lo?t('Στο local-only τίποτα δεν φεύγει από αυτόν τον browser. Αν σβήσεις τα δεδομένα του browser, χάνονται: κράτα backup.'):t('Με κρυπτογράφηση, ακόμα και το cloud αντίγραφο είναι ακαταλαβίστικο χωρίς τη φράση σου.')}</p>
+    ${window.claude?`<div class="seg" style="grid-template-columns:minmax(0,1fr)"><button class="${lo?'':'on'}" data-a="store" data-v="cloud">${t('Cloud sync (ιδιωτικό στον λογαριασμό σου)')}</button><button class="${lo?'on':''}" data-a="store" data-v="local">${t('Μόνο σε αυτή τη συσκευή')}</button></div>`:`<p class="ok" style="margin:0 0 6px">${t('Μόνο σε αυτή τη συσκευή')}</p>`}
+    <p>${(lo||!window.claude)?t('Στο local-only τίποτα δεν φεύγει από αυτόν τον browser. Αν σβήσεις τα δεδομένα του browser, χάνονται: κράτα backup.'):t('Με κρυπτογράφηση, ακόμα και το cloud αντίγραφο είναι ακαταλαβίστικο χωρίς τη φράση σου.')}</p>
     ${lo&&col?`<button class="btn" data-a="delcloud">${t('Σβήσε το cloud αντίγραφο')}</button>`:''}<p class="ok" style="margin-top:8px">${esc(secMsg)}</p></div>
   <div><h4>${t('Κρυπτογράφηση vault')} ${SEC.salt?`<span class="ok">· ${t('Ενεργή')}</span>`:''}</h4><p>${t('Όλα κρυπτογραφούνται στη συσκευή σου (AES-256) πριν αποθηκευτούν. Κανείς δεν μπορεί να τα διαβάσει χωρίς τη φράση σου, ούτε εμείς.')}</p>
     ${SEC.salt?`<div class="f"><label for="lm">${t('Κλείδωμα μετά από αδράνεια')}</label><select id="lm" class="in">${[0,5,15,60].map(v=>`<option value="${v}" ${+(S.lockMin??10)===v||(v===15&&S.lockMin==null)?'selected':''}>${v?v+' '+t('λεπτά'):t('Ποτέ')}</option>`).join('')}</select></div>
@@ -448,14 +826,14 @@ let idleT;function idle(){clearTimeout(idleT);const m=+(S.lockMin??10);if(SEC.sa
 ['pointerdown','keydown','scroll'].forEach(ev=>addEventListener(ev,()=>{if(SEC.key)idle()},{passive:true}));
 $('#lkf').addEventListener('submit',e=>{e.preventDefault();unlock($('#lkp').value)});
 const NICE=[1,1.5,2,2.5,3,4,5,6,7.5];
-function autoMs(from,g){const c=[];for(let k=2;k<9;k++)for(const m of NICE){const v=m*10**k;if(v>from*1.05&&v<g*.97)c.push(v)}
+function autoMs(from,g){const c=[];for(let k=-3;k<9;k++)for(const m of NICE){const v=m*10**k;if(v>from*1.05&&v<g*.97)c.push(v)}
   let L=c;if(c.length>6){L=[];for(let i=1;i<=6;i++){const tg=from*(g/from)**(i/7);const v=c.reduce((a,b)=>Math.abs(Math.log(b/tg))<Math.abs(Math.log(a/tg))?b:a);if(!L.includes(v))L.push(v)}}
   return[...new Set(L.concat(g))].sort((a,b)=>a-b)}
 const msOf=p=>(p.ms&&p.ms.length?p.ms:[]).concat(+p.goal&&!(p.ms||[]).includes(+p.goal)?[+p.goal]:[]).filter(x=>x>0).sort((a,b)=>a-b);
 const kfmt=v=>S.privacy?'$•••':'$'+(v>=1e6?(v/1e6).toLocaleString('en-US',{maximumFractionDigits:2})+'M':v>=1e3?(v/1e3).toLocaleString('en-US',{maximumFractionDigits:1})+'k':v);
 let toastT;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),6000)}
-function goalHtml(p,H){
-  const g=+p.goal||0;if(!g)return`<div class="goal"><button class="lnk" data-a="editp">${t('+ Βάλε στόχο (π.χ. $50.000)')}</button></div>`;
+function goalHtmlOld(p,H){
+  const g=+p.goal||0;if(!g)return`<div class="goal"><button class="lnk" data-a="editp">${t('+ Βάλε στόχο (π.χ. $1.000.000)')}</button></div>`;
   if(!p.ms&&H.tot>0&&!SEC.locked){p.ms=autoMs(H.tot,g);persist(p)}
   const L=msOf(p),tot=H.tot;p.reached=p.reached||{};
   if(live==='on')for(const m of L)if(tot>=m&&!p.reached[m]){p.reached[m]=today();persist(p);toast(t('Milestone πιάστηκε')+': '+kfmt(m))}
@@ -467,28 +845,28 @@ function goalHtml(p,H){
     <div class="gbar"><i style="width:${pr.toFixed(2)}%"></i></div>
     <div class="grow"><span><b style="color:var(--au)">${pr.toFixed(1)}%</b></span><span class="mu">${t('λείπουν')} ${usd(nx-tot)} · ${t('χρειάζεται')} ×${tot?(nx/tot).toFixed(2):'–'}${mo>0?` · ~${Math.ceil((nx-tot)/mo)} ${svm>0?t('μήνες με τις αποταμιεύσεις σου'):t('μήνες με το DCA σου')}`:''}</span></div>${lad}</div>`;
 }
-const AK={home:['Σπίτι','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z'],land:['Οικόπεδο','M3 20h18M5 20l4-9 4 5 3-4 3 8'],vehicle:['Όχημα','M5 16l2-6h10l2 6M4 16h16v3H4zM7 19v1M17 19v1'],other:['Άλλο','M12 3l3 6 6 .8-4.5 4.2 1.1 6L12 17l-5.6 3 1.1-6L3 9.8 9 9z']};
+const AK={home:['Σπίτι','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z'],land:['Οικόπεδο','M3 20h18M5 20l4-9 4 5 3-4 3 8'],vehicle:['Όχημα','M5 16l2-6h10l2 6M4 16h16v3H4zM7 19v1M17 19v1'],metal:['Μέταλλα','M3 19h8l-1.5-5h-5zM13 19h8l-1.5-5h-5zM8 13h8l-1.5-5h-5z'],stock:['Μετοχές & ETF','M3 20h18M5 16l4-5 4 3 6-8M15 6h4v4'],bond:['Ομόλογα','M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5'],watch:['Ρολόγια','M9 3h6l1 4H8zM9 21h6l1-4H8zM12 9v3l2 1M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0z'],other:['Άλλο','M12 3l3 6 6 .8-4.5 4.2 1.1 6L12 17l-5.6 3 1.1-6L3 9.8 9 9z']};
 const ico=k=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${AK[k][1]}"/></svg>`;
 function renderAssets(p,H){
   $('#atot').textContent=H.al.length?t('Σύνολο')+' '+eurf(H.al.reduce((s,a)=>s+a.eq,0))+' · '+usd(H.real):'';
   $('#assets').innerHTML=H.al.length?H.al.map(a=>`<div class="ar" data-a="asset" data-id="${esc(a.id)}"><span class="ai">${ico(a.kind)}</span>
-    <span><span style="font-weight:600">${esc(a.name)}</span><small>${t(AK[a.kind][0])}${a.area?' · '+esc(a.area):''}${a.m2?' · '+esc(a.m2)+' m²':''}${+a.debt?' · '+t('χρέος')+' '+eurf(+a.debt):''}</small></span>
+    <span><span style="font-weight:600">${esc(a.name)}</span><small>${t(AK[a.kind][0])}${a.area?' · '+esc(a.area):''}${a.m2?' · '+esc(a.m2)+' m²':''}${a.kind==='metal'?' · '+esc(a.mw)+' '+esc(a.mu==='oz'?'oz':'g')+' '+t(a.mt==='silver'?'ασήμι':'χρυσός'):''}${a.kind==='stock'?' · '+esc(a.sq)+' '+t('τεμ.'):''}${a.kind==='bond'?' · '+esc(a.bc||0)+'% · '+t('λήξη')+' '+esc(a.bm||'–'):''}${+a.debt?' · '+t('χρέος')+' '+eurf(+a.debt):''}</small></span>
     <span class="mu2" style="text-align:right"><span class="${cl(a.ch)}">${pct(a.ch)}</span><small>${a.kind==='vehicle'?t('από την αγορά'):t('από την καταχώρηση')}</small></span>
-    <span style="text-align:right"><b>${eurf(a.eq)}</b><small>≈ ${usd(a.usd)} · ${t('εκτίμηση')}</small></span></div>`).join('')
+    <span style="text-align:right"><b>${eurf(a.eq)}</b><small>≈ ${usd(a.usd)}${(S.denom==='sats')&&P.bitcoin&&P.bitcoin.price&&!S.privacy?' = ₿'+(a.usd/P.bitcoin.price).toLocaleString('en-US',{maximumFractionDigits:a.usd/P.bitcoin.price<1?4:2}):''} · ${t('εκτίμηση')}</small></span></div>`).join('')
     :`<p class="mu" style="margin:0;font-size:14px">${t('Πρόσθεσε σπίτια, οικόπεδα, αυτοκίνητα, μηχανές ή άλλα assets. Μετράνε στη συνολική περιουσία και στους στόχους.')}</p>`;
 }
 function assetModal(id){
-  const p=act();if(!p){pModal();return}const a=(p.assets||[]).find(x=>x.id===id)||{kind:'home',gr:3,dep:12,since:today()};M={asset:id||null};
+  const p=act();if(!p){pModal();return}const a=(p.assets||[]).find(x=>x.id===id)||{kind:'home',gr:3,dep:12,since:today(),mt:'gold',mu:'g',mp:3};M={asset:id||null};const sel=(k,idn,lab,val,opts)=>`<div class="f" data-k="${k}"><label for="${idn}">${t(lab)}</label><select id="${idn}" class="in">${opts.map(([v,l])=>`<option value="${v}" ${val===v?'selected':''}>${t(l)}</option>`).join('')}</select></div>`;
   const fld=(k,idn,lab,val,typ='number',ph='')=>`<div class="f" data-k="${k}"><label for="${idn}">${t(lab)}</label><input id="${idn}" class="in" type="${typ}" ${typ==='number'?'inputmode="decimal" step="any"':''} value="${esc(val??'')}" placeholder="${esc(ph)}"></div>`;
   open(`<h2 class="serif">${id?t('Επεξεργασία asset'):t('Νέο asset')}</h2>
     <div class="seg seg4">${Object.keys(AK).map(k=>`<button class="${a.kind===k?'on':''}" data-a="akind" data-k="${k}">${t(AK[k][0])}</button>`).join('')}</div>
     <div class="kf" id="kf" data-kind="${esc(a.kind)}">
       <div class="f" style="display:grid"><label for="an">${t('Όνομα')}</label><input id="an" class="in" value="${esc(a.name||'')}" placeholder="${t('π.χ. Διαμέρισμα στο κέντρο')}"></div>
       <div class="row2">${fld('home land','aa','Περιοχή',a.area,'text',t('π.χ. Κέντρο πόλης'))}${fld('home land','am','m²',a.m2)}</div>
-      <div class="row2">${fld('home land','ap','Τιμή €/m² περιοχής',a.ppm)}${fld('home land other','ag','Ετήσια μεταβολή τιμής %',a.gr)}</div>
+      <div class="row2">${fld('home land','ap','Τιμή €/m² περιοχής',a.ppm)}${fld('home land other watch','ag','Ετήσια μεταβολή τιμής %',a.gr)}</div>
       <div class="row2">${fld('vehicle','vp','Τιμή αγοράς (€)',a.price)}${fld('vehicle','vd','Ημερομηνία αγοράς',a.kind==='vehicle'?a.since:today(),'date')}</div>
-      <div class="row2">${fld('vehicle','vr','Απαξίωση % τον χρόνο',a.dep)}${fld('other','ov','Αξία (€)',a.val)}</div>
-      ${fld('home land vehicle other','ad','Χρέος / δάνειο (€)',a.debt)}
+      <div class="row2">${fld('vehicle','vr','Απαξίωση % τον χρόνο',a.dep)}${fld('other watch','oval','Αξία (€)',a.val)}</div><div class="row2">${sel('metal','mt','Μέταλλο',a.mt||'gold',[['gold','Χρυσός'],['silver','Ασήμι']])}${sel('metal','mu','Μονάδα',a.mu||'g',[['g','Γραμμάρια'],['oz','Ουγγιές (troy)']])}</div><div class="row2">${fld('metal','mw','Ποσότητα',a.mw)}${fld('metal','mq','Premium πάνω από spot %',a.mp)}</div>${fld('metal','mb','Κόστος αγοράς συνολικά (€)',a.mb)}<div class="row2">${fld('stock','kq','Τεμάχια',a.sq)}${fld('stock','kp','Τιμή ανά τεμάχιο σήμερα (€)',a.sp)}</div>${fld('stock','kb','Μέση τιμή αγοράς (€)',a.sb)}<div class="row2">${fld('bond','yf','Ονομαστική αξία (€)',a.bf)}${fld('bond','yc','Κουπόνι % τον χρόνο',a.bc)}</div>${fld('bond','ym','Ημερομηνία λήξης',a.bm,'date')}
+      ${fld('home land vehicle other','ad','Χρέος / δάνειο (€)',a.debt)}<p class="mu" data-k="metal" style="font-size:13px;margin:0 0 10px">${t('Live τιμή από tokenized χρυσό/ασήμι (PAXG/KAG). Ακολουθεί πολύ κοντά το spot, δεν είναι ακριβής τιμή διαπραγμάτευσης. Το premium είναι η διαφορά λίρας/ράβδου από το spot.')}</p><p class="mu" data-k="stock" style="font-size:13px;margin:0 0 10px">${t('Βάλε την τιμή με το χέρι. Χωρίς λογαριασμό σε broker και χωρίς σύνδεση με τρίτους.')}</p><p class="mu" data-k="watch" style="font-size:13px;margin:0 0 10px">${t('Βάλε την αξία σήμερα και πόσο ανεβαίνει ή πέφτει τον χρόνο το μοντέλο. Είναι εκτίμηση.')}</p>
       <p class="mu" data-k="home land" style="font-size:13px;margin:0 0 10px">${t('Βάλε το €/m² από δείκτη τιμών της περιοχής (π.χ. Spitogatos). Η αξία κινείται καθημερινά με βάση την ετήσια μεταβολή: είναι εκτίμηση, όχι τιμή πώλησης.')}</p>
     </div>
     <p class="dn" id="err" style="font-size:14px;min-height:20px;margin:0 0 8px"></p>
@@ -552,7 +930,7 @@ const ro=new ResizeObserver(drawHist);ro.observe($('#hist'));
 /* ---------- αποθήκευση ---------- */
 const chains={};
 function put(k,v){if(!col||!loaded||S.localOnly)return;const clean=JSON.parse(JSON.stringify(v));chains[k]=(chains[k]||Promise.resolve()).then(()=>v===null?col.doc(k).delete():col.doc(k).set(clean)).catch(e=>console.warn('save',k,e))}
-function prefs(){return{active:S.active,privacy:S.privacy,lang:S.lang,localOnly:!!S.localOnly,lockMin:S.lockMin??10,enc:!!SEC.salt,order:SEC.salt?[]:S.portfolios.map(x=>x.id)}}
+function prefs(){return{active:S.active,privacy:S.privacy,lang:S.lang,localOnly:!!S.localOnly,lockMin:S.lockMin??10,xmr:!!S.xmr,mode:S.mode||'',denom:S.denom||'',enc:!!SEC.salt,order:SEC.salt?[]:S.portfolios.map(x=>x.id)}}
 function persist(p){
   if(SEC.salt){if(SEC.locked||!SEC.key)return;encSave();try{localStorage.setItem(LS,JSON.stringify({...prefs(),portfolios:[]}))}catch(e){}put('prefs',prefs());return}
   try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(p)put('p_'+p.id,p);put('prefs',prefs())}
@@ -595,7 +973,7 @@ function addModal(coin){
   const cp=coin&&P[coin.coin]?P[coin.coin].price:'';
   open(`<h2 class="serif">${t('Νέα συναλλαγή')}</h2>
     <div class="seg"><button class="on" data-a="ty" data-t="buy">${t('Αγορά')}</button><button data-a="ty" data-t="sell">${t('Πώληση')}</button></div>
-    <div class="f"><label for="q">Coin</label>${coin?`<div class="coin"><i class="av" style="background:${avc(coin.sym)}">${esc(String(coin.sym).slice(0,3).toUpperCase())}</i>${esc(coin.name)}</div>`:`<input id="q" class="in" placeholder="${mcp?t('Αναζήτηση, π.χ. monero, btc'):t('Σύμβολο, π.χ. XMR')}" autocomplete="off"><div class="res" id="res"></div>`}</div>
+    <div class="f"><label for="q">Coin</label>${coin?`<div class="coin">${coinAv(coin.sym)||`<i class="av" style="background:${avc(coin.sym)}">${esc(String(coin.sym).slice(0,3).toUpperCase())}</i>`}${esc(coin.name)}</div>`:`<input id="q" class="in" placeholder="${mcp?t('Αναζήτηση, π.χ. monero, btc'):t('Σύμβολο, π.χ. XMR')}" autocomplete="off"><div class="res" id="res"></div>`}</div>
     <div class="row2"><div class="f"><label for="qty">${t('Ποσότητα')}</label><input id="qty" class="in" type="number" inputmode="decimal" step="any" min="0"></div>
     <div class="f"><label for="pr">${t('Τιμή ανά coin ($)')}</label><input id="pr" class="in" type="number" inputmode="decimal" step="any" min="0" value="${cp}"></div></div>
     <div class="row2"><div class="f"><label for="dt">${t('Ημερομηνία')}</label><input id="dt" class="in" type="date" value="${today()}"></div>
@@ -610,21 +988,21 @@ async function search(v){
   r.innerHTML='<span class="mu" style="font-size:14px">'+t('Αναζήτηση…')+'</span>';
   try{const res=await mcp.callTool('CoinGecko','search-coins',{query:v});let pl=res&&res.payload!==undefined?res.payload:res;if(typeof pl==='string')pl=JSON.parse(pl);
     const L=((pl&&pl.coins)||[]).slice(0,8);M.found=L;
-    r.innerHTML=L.length?L.map((c,i)=>`<button data-a="pick" data-i="${i}"><i class="av" style="background:${avc(c.symbol)}">${esc(String(c.symbol).slice(0,3).toUpperCase())}</i>${esc(c.name)} <span class="mu">${esc(c.symbol)}${c.marketCapRank?' · #'+esc(c.marketCapRank):''}</span></button>`).join(''):'<span class="mu" style="font-size:14px">'+t('Δεν βρέθηκε')+'</span>'}
+    r.innerHTML=L.length?L.map((c,i)=>`<button data-a="pick" data-i="${i}">${coinAv(c.symbol)||`<i class="av" style="background:${avc(c.symbol)}">${esc(String(c.symbol).slice(0,3).toUpperCase())}</i>`}${esc(c.name)} <span class="mu">${esc(c.symbol)}${c.marketCapRank?' · #'+esc(c.marketCapRank):''}</span></button>`).join(''):'<span class="mu" style="font-size:14px">'+t('Δεν βρέθηκε')+'</span>'}
   catch(e){r.innerHTML='<span class="dn" style="font-size:14px">'+t('Η αναζήτηση απέτυχε, δοκίμασε ξανά')+'</span>'}
 }
 function pModal(edit){
   const p=edit?act():null;M={edit:!!p,del:false};
   open(`<h2 class="serif">${p?t('Επεξεργασία portfolio'):t('Νέο portfolio')}</h2>
-    <div class="f"><label for="pn">${t('Όνομα')}</label><input id="pn" class="in" value="${esc(p?p.name:'')}" placeholder="${t('π.χ. 50k coming')}"></div>
-    <div class="f"><label for="pg">${t('Στόχος σε $ (προαιρετικό)')}</label><input id="pg" class="in" type="number" inputmode="decimal" min="0" step="any" value="${p&&p.goal?esc(p.goal):''}" placeholder="50000"></div>
-    <div class="f"><label for="pm">${t('Milestones ($, χωρισμένα με κόμμα)')}</label><div class="chips"><input id="pm" class="in" style="flex:1" value="${esc(p&&p.ms?p.ms.filter(x=>x!==+p.goal).join(', '):'')}" placeholder="10000, 15000, 20000, 30000"><button class="btn" type="button" data-a="automs">${t('Αυτόματα')}</button></div></div>
+    <div class="f"><label for="pn">${t('Όνομα')}</label><input id="pn" class="in" value="${esc(p?p.name:'')}" placeholder="${t('π.χ. Κύριο vault, Μακροπρόθεσμα, Freedom fund')}"></div>
+    <div class="f"><label for="pg">${t('Στόχος (προαιρετικό)')}</label><div class="chips" style="flex-wrap:nowrap"><input id="pg" style="flex:1" class="in" type="number" inputmode="decimal" min="0" step="any" value="${p?(p.goal?esc(p.goal):''):defGoal()}" placeholder="1000000"><select id="pgu" class="in" style="max-width:96px" aria-label="Goal unit">${['usd','eur','btc','xmr'].map(u=>`<option value="${u}" ${((p&&p.gcur)||defGU())===u?'selected':''}>${UL[u]}</option>`).join('')}</select></div></div>
+    <div class="f"><label for="pm">${t('Milestones ($, χωρισμένα με κόμμα)')}</label><div class="chips"><input id="pm" class="in" style="flex:1" value="${esc(p&&p.ms?p.ms.filter(x=>x!==+p.goal).join(', '):'')}" placeholder="100000, 250000, 500000"><button class="btn" type="button" data-a="automs">${t('Αυτόματα')}</button></div></div>
     <div class="chips" style="justify-content:flex-end">${p?'<button class="btn dn" data-a="delp" style="margin-right:auto">'+t('Διαγραφή')+'</button>':''}<button class="btn" data-a="x">${t('Άκυρο')}</button><button class="btn au" data-a="savep">${t('Αποθήκευση')}</button></div>`);
 }
 function coinModal(id){
   const p=act(),h=hold(p).L.find(x=>x.coin===id);if(!h)return;
   const tx=p.tx.filter(t=>t.coin===id).sort((a,b)=>b.ts-a.ts);
-  open(`<div class="coin" style="margin-bottom:8px"><i class="av" style="background:${avc(h.sym)};width:40px;height:40px">${esc(String(h.sym).slice(0,3).toUpperCase())}</i><h2 class="serif" style="margin:0">${esc(h.name)}</h2></div>
+  open(`<div class="coin" style="margin-bottom:8px">${coinAv(h.sym,40)||`<i class="av" style="background:${avc(h.sym)};width:40px;height:40px">${esc(String(h.sym).slice(0,3).toUpperCase())}</i>`}<h2 class="serif" style="margin:0">${esc(h.name)}</h2></div>
     <div class="row2" style="margin:10px 0 14px"><div><div class="mu" style="font-size:13px">${t('Θέση')}</div><b style="font-size:22px">${usd(h.val)}</b><div class="mu" style="font-size:13px">${qf(h.q)} ${esc(String(h.sym).toUpperCase())}</div></div>
     <div><div class="mu" style="font-size:13px">PnL</div><b style="font-size:22px" class="${cl(h.pnl)}">${sgn(h.pnl)}</b><div class="mu" style="font-size:13px">Break-even ${usd(h.avg,1)}</div></div></div>
     ${id.startsWith('custom:')?`<div class="f"><label for="mp">${t('Τρέχουσα τιμή (χειροκίνητα)')}</label><div class="chips"><input id="mp" class="in" style="flex:1" type="number" step="any" value="${esc((p.manual||{})[id]??h.px)}"><button class="btn" data-a="setmp" data-id="${esc(id)}">${t('Ορισμός')}</button></div></div>`:''}
@@ -656,12 +1034,12 @@ document.addEventListener('click',e=>{
     persist(p);close();render();watchPrices()}
   else if(a==='deltx'){p.tx=p.tx.filter(t=>t.id!==b.dataset.id);persist(p);const id=[...md.querySelectorAll('[data-a=addc]')].pop()?.dataset.id;render();watchPrices();if(id&&p.tx.some(t=>t.coin===id))coinModal(id);else close()}
   else if(a==='setmp'){p.manual=p.manual||{};p.manual[b.dataset.id]=+$('#mp').value;persist(p);render();coinModal(b.dataset.id)}
-  else if(a==='automs'){const g=+$('#pg').value||0;if(!g)return $('#pg').focus();const tot=p?hold(p).tot:0;$('#pm').value=autoMs(tot||g/10,g).filter(x=>x!==g).join(', ')}
+  else if(a==='automs'){const g=+$('#pg').value||0;if(!g)return $('#pg').focus();const tot=p?hold(p).tot/(gFu($('#pgu').value)||1):0;$('#pm').value=autoMs(tot||g/10,g).filter(x=>x!==g).join(', ')}
   else if(a==='savep'){const n=$('#pn').value.trim()||'Portfolio',g=+$('#pg').value||0;const msv=[...new Set($('#pm').value.split(/[,;\s]+/).map(x=>+x.replace(/[^0-9.]/g,'')).filter(x=>x>0))].sort((a,b)=>a-b);
-    if(M.edit){p.name=n;p.goal=g;p.ms=msv.length?msv:(g?autoMs(hold(p).tot||g/10,g):[]);persist(p)}else{const np={id:uid(),name:n,goal:g,tx:[],manual:{},ms:msv.length?msv:null,created:Date.now()};S.portfolios.push(np);S.active=np.id;persist(np)}close();render()}
+    const gu=$('#pgu').value,uchg=M.edit&&(p.gcur||'usd')!==gu;if(M.edit){p.name=n;p.goal=g;p.gcur=gu;if(uchg)p.reached={};p.ms=(msv.length&&!uchg)?msv:(g?autoMs(hold(p).tot/(gFu(gu)||1)||g/10,g):[]);persist(p)}else{const np={id:uid(),name:n,goal:g,gcur:gu,tx:[],manual:{},ms:msv.length?msv:null,created:Date.now()};S.portfolios.push(np);S.active=np.id;persist(np)}close();render()}
   else if(a==='delp'){if(!M.del){M.del=true;b.textContent=t('Σίγουρα; Πάτα ξανά');return}
     S.portfolios=S.portfolios.filter(x=>x.id!==p.id);put('p_'+p.id,null);put('snap_'+p.id,null);delete snaps[p.id];S.active=S.portfolios[0]?.id||null;persist();close();render();watchPrices()}
-  else if(a==='demo'){const np={id:uid(),name:'My vault',goal:50000,manual:{},created:Date.now(),tx:[
+  else if(a==='demo'){const np={id:uid(),name:'My vault',goal:+defGoal(),gcur:defGU(),manual:{},created:Date.now(),tx:[
       {id:uid(),coin:'monero',sym:'xmr',name:'Monero',type:'buy',qty:10,price:350,ts:Date.now(),note:t('παράδειγμα')},
       {id:uid(),coin:'tether',sym:'usdt',name:'Tether',type:'buy',qty:1000,price:1,ts:Date.now(),note:t('παράδειγμα')}]};
     S.portfolios.push(np);S.active=np.id;persist(np);render();watchPrices()}
@@ -672,8 +1050,8 @@ document.addEventListener('click',e=>{
   else if(a==='delasset'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent=t('Σίγουρα; Πάτα ξανά');return}p.assets=(p.assets||[]).filter(x=>x.id!==M.asset);persist(p);close();render()}
   else if(a==='saveasset'){const k=$('#kf').dataset.kind,v=id=>$('#'+id).value,n=id=>+$('#'+id).value||0,o={id:M.asset||uid(),kind:k,name:v('an').trim()||t(AK[k][0]),debt:n('ad')};
     if(k==='home'||k==='land'){Object.assign(o,{area:v('aa').trim(),m2:n('am'),ppm:n('ap'),gr:n('ag')});if(!(o.m2>0&&o.ppm>0))return $('#err').textContent=t('Συμπλήρωσε τα βασικά πεδία.')}
-    else if(k==='vehicle'){Object.assign(o,{price:n('vp'),dep:n('vr')});o.since=v('vd')||today();if(!(o.price>0))return $('#err').textContent=t('Συμπλήρωσε τα βασικά πεδία.')}
-    else{Object.assign(o,{val:n('ov'),gr:n('ag')});if(!(o.val>0))return $('#err').textContent=t('Συμπλήρωσε τα βασικά πεδία.')}
+    else if(k==='vehicle'){Object.assign(o,{price:n('vp'),dep:n('vr')});o.since=v('vd')||today();if(!(o.price>0))return $('#err').textContent=t('Συμπλήρωσε τα βασικά πεδία.')}else if(k==='metal'){Object.assign(o,{mt:v('mt'),mu:v('mu'),mw:n('mw'),mp:n('mq'),mb:n('mb')});if(!(o.mw>0))return $('#err').textContent=t('Συμπλήρωσε τα βασικά πεδία.')}else if(k==='stock'){Object.assign(o,{sq:n('kq'),sp:n('kp'),sb:n('kb')});if(!(o.sq>0&&o.sp>0))return $('#err').textContent=t('Συμπλήρωσε τα βασικά πεδία.')}else if(k==='bond'){Object.assign(o,{bf:n('yf'),bc:n('yc'),bm:v('ym')});if(!(o.bf>0))return $('#err').textContent=t('Συμπλήρωσε τα βασικά πεδία.')}
+    else{Object.assign(o,{val:n('oval'),gr:n('ag')});if(!(o.val>0))return $('#err').textContent=t('Συμπλήρωσε τα βασικά πεδία.')}
     p.assets=p.assets||[];const old=p.assets.find(x=>x.id===o.id);if(!o.since)o.since=old&&old.kind===k&&k!=='vehicle'&&old.m2===o.m2&&old.ppm===o.ppm&&old.val===o.val?old.since:today();
     if(old)Object.assign(old,o);else p.assets.push(o);persist(p);close();render()}
   else if(a==='delinc'){p.inc=(p.inc||[]).filter(x=>x.id!==b.dataset.id);persist(p);render()}
@@ -704,13 +1082,13 @@ document.addEventListener('click',e=>{
     if(j&&j.v==='vault-backup-enc'){const pw=$('#bp').value;if(!pw)return $('#iomsg').textContent=t('Το backup είναι κρυπτογραφημένο: βάλε τον κωδικό του.');
       try{j=await decO(await derive(pw,ub(j.salt)),j)}catch(e){return $('#iomsg').textContent=t('Λάθος κωδικός backup.')}}
     if(!j||!Array.isArray(j.portfolios))return $('#iomsg').textContent=t('Μη έγκυρο JSON');
-    for(const np of j.portfolios){if(!np||!Array.isArray(np.tx))continue;np.id=np.id||uid();const i=S.portfolios.findIndex(x=>x.id===np.id);if(i>=0)S.portfolios[i]=np;else S.portfolios.push(np);persist(np)}
+    for(const np of j.portfolios){if(!np||!Array.isArray(np.tx))continue;(np.assets||[]).forEach(a=>{if(!a||!AK[a.kind])a.kind='other'});np.id=np.id||uid();const i=S.portfolios.findIndex(x=>x.id===np.id);if(i>=0)S.portfolios[i]=np;else S.portfolios.push(np);persist(np)}
     S.active=S.active||S.portfolios[0]?.id;persist();render();watchPrices();$('#iomsg').textContent=t('Έγινε εισαγωγή')})()}
 });
 $('#cform').addEventListener('submit',e=>{e.preventDefault();const p=act();if(!p){pModal();return}const amt=+$('#ca').value;if(!(amt>0)){$('#ca').focus();return}
   p.cash=p.cash||[];p.cash.push({id:uid(),label:$('#cl').value.trim()||'Cash',amt,cur:$('#cc').value});$('#cl').value='';$('#ca').value='';persist(p);snapshot();render()});
 document.addEventListener('change',e=>{const id=e.target.id;
-  if(['iexp','js','jr','jc'].includes(id)){const p=act();if(!p)return;const v=+e.target.value||0;if(id==='iexp')p.exp=v;else{p.pj=p.pj||{save:30,ret:7,cret:25};p.pj[{js:'save',jr:'ret',jc:'cret'}[id]]=v}persist(p);e.target.blur();render();return}if(id==='lm'){S.lockMin=+e.target.value;persist();idle();return}if(id==='bc'||id==='ba'||id==='bf'||id==='bd'){B[{bc:'coin',ba:'amt',bf:'freq',bd:'days'}[id]]=e.target.value;B.res=null;return}if(e.target.id==='sc'){sim.coin=e.target.value;sim.price='';render()}else if(e.target.id==='sp'){sim.price=e.target.value;render()}});
+  if(['iexp','fexp','js','jr','jc'].includes(id)){const p=act();if(!p)return;const v=+e.target.value||0;if(id==='iexp'||id==='fexp')p.exp=v;else{p.pj=p.pj||{save:30,ret:7,cret:25};p.pj[{js:'save',jr:'ret',jc:'cret'}[id]]=v}persist(p);e.target.blur();render();return}if(id==='lm'){S.lockMin=+e.target.value;persist();idle();return}if(id==='bc'||id==='ba'||id==='bf'||id==='bd'){B[{bc:'coin',ba:'amt',bf:'freq',bd:'days'}[id]]=e.target.value;B.res=null;return}if(e.target.id==='sc'){sim.coin=e.target.value;sim.price='';render()}else if(e.target.id==='sp'){sim.price=e.target.value;render()}});
 
 render();renderSec();
 
@@ -802,5 +1180,24 @@ go();new MutationObserver(go).observe(el,{attributes:true,attributeFilter:['lang
 }
 </script>
 <script>if(!window.claude&&'serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+<script>
+(function(){
+  const views=[...document.querySelectorAll('.view')],btns=[...document.querySelectorAll('.tbb')];
+  function go(v,save){
+    if(!views.some(x=>x.dataset.view===v))v='home';
+    views.forEach(x=>x.classList.toggle('on',x.dataset.view===v));
+    btns.forEach(b=>{const on=b.dataset.go===v;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+    if(save){try{sessionStorage.setItem('vault.view',v)}catch(e){}window.scrollTo({top:0,behavior:'instant'})}
+    if(window.__bvRender)window.__bvRender();
+  }
+  document.addEventListener('click',e=>{
+    const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go,true);return}
+    if(e.target.closest('[data-go-priv]')){const p=document.getElementById('privBtn');p&&p.click()}
+  });
+  let v='home';try{v=sessionStorage.getItem('vault.view')||'home'}catch(e){}
+  go(v,false);
+})();
+
+</script>
 </body>
 </html>
