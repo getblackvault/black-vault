@@ -29,7 +29,7 @@ then open `http://localhost:8080`.
 - `app.js` – the app logic and screens
 - `i18n.js` – English translations
 - `styles.css` – the look
-- `vendor/qrcode.js` – QR code generator (MIT, Kazuhiko Arase)
+- `qrcode.js` – QR code generator (MIT, Kazuhiko Arase)
 - `manifest.webmanifest`, `icon-*.png` – so it installs like an app
 - `sw.js` – keeps the app working offline (caches only the app's own files)
 - `tests/` – unit tests for `core.js`
