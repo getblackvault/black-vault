@@ -24,9 +24,25 @@ then open `http://localhost:8080`.
 
 ## Files
 
-- `index.html` – the whole app
+- `index.html` – the page
+- `core.js` – all calculations as pure functions (values, Freedom clock, scenarios, history checks, passphrase strength)
+- `app.js` – the app logic and screens
+- `i18n.js` – English translations
+- `styles.css` – the look
+- `vendor/qrcode.js` – QR code generator (MIT, Kazuhiko Arase)
 - `manifest.webmanifest`, `icon-*.png` – so it installs like an app
 - `sw.js` – keeps the app working offline (caches only the app's own files)
+- `tests/` – unit tests for `core.js`
+
+No build step, no dependencies, no CDNs. Scripts load only from the app's own files (CSP `script-src 'self'`).
+
+## Tests
+
+With Node 18 or newer, from this folder:
+
+    node --test
+
+The tests check every calculation in `core.js`. They need nothing installed.
 
 ## Install on iPhone
 

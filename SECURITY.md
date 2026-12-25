@@ -17,10 +17,12 @@ This file is for anyone reviewing the code. A focused review takes about 2–4 h
 
 - The only outbound requests go to `https://api.coingecko.com/api/v3` for public prices (`/coins/markets`, `/search`, `/coins/{id}/market_chart`), with `credentials: 'omit'` and `referrerPolicy: 'no-referrer'`.
 - Requests contain coin ids only, never amounts.
-- The GitHub build has a Content-Security-Policy that allows `connect-src` to CoinGecko only and blocks everything else.
+- The Content-Security-Policy allows `connect-src` to CoinGecko only, and `script-src 'self'`: scripts run only from the app's own files (no inline scripts, no `eval`). Inline styles are still allowed.
 - No analytics, no fonts or scripts from CDNs, no cookies.
 
 ## Please check
+
+0. **Calculations** live in `core.js` as pure functions, with unit tests in `tests/` (`node --test`).
 
 1. **Crypto**: `derive()`, `encO()`, `decO()`. Is the IV unique per encryption? Is the key non-extractable? Is the iteration count reasonable?
 2. **Lock and unlock**: `lock()`, `unlock()`. After locking, is anything readable in memory or storage without the passphrase?
@@ -38,4 +40,4 @@ This file is for anyone reviewing the code. A focused review takes about 2–4 h
 
 ## Reporting
 
-Please report security issues privately first: open an issue at https://github.com/cryptopasok-crypto/black-vault/issues that says only "security report", and we will reply with a private channel. For ordinary bugs, open an issue with the details.
+Please report security issues privately first: open an issue at https://github.com/getblackvault/black-vault/issues that says only "security report", and we will reply with a private channel. For ordinary bugs, open an issue with the details.
