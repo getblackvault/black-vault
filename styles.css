@@ -324,3 +324,12 @@ svg.xmr{width:18px;height:18px;flex:none;display:block}
 #cash .cr{grid-template-columns:minmax(0,1fr) auto auto auto!important}
 @media(max-width:600px){#cash .cr{grid-template-columns:minmax(0,1fr) auto auto auto!important;gap:8px}}
 @media(max-width:760px){#live:not([hidden]){position:fixed;left:0;right:0;width:100%;max-width:none;top:calc(63px + env(safe-area-inset-top));text-align:center;justify-content:center;padding:5px 12px;margin:0;background:rgba(7,7,7,.94);border-bottom:1px solid rgba(245,165,36,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:30;border-radius:0}}
+body:has(.ov.on) #live,body:has(.ov.on) #fxw{display:none!important}
+.addgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.addgrid{grid-template-columns:repeat(5,1fr)}}
+.addgrid .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 8px;min-height:84px;text-align:center;font-size:14px;line-height:1.2}
+.addgrid .btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--au,#ff6a13)}
+#md .addgrid{grid-template-columns:repeat(2,1fr)}
+.start1{grid-column:1/-1}
+p.warn{color:#ffb27a}
+.pasb{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(46,232,142,.12);color:#2ee88e;font-weight:600;margin-left:4px}

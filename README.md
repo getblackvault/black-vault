@@ -1,11 +1,11 @@
 # Black Vault · v0.1 beta
 
-**Read-only. Never touches your coins.**
+**Just a tracker. You type the numbers. No wallet, no keys, no seeds.**
 Black Vault cannot send, receive or move funds. There is no code for it. No keys, no seeds, no wallet.
 
 A private, local-first wealth tracker: crypto, cash, gold and silver, stocks, bonds, watches, property and vehicles in one number, and the Freedom clock, which shows how long you could live on what you own.
 
-**No account. No KYC. No servers.** Everything you enter stays on your device, encrypted with a passphrase only you know.
+**No account. No KYC. No servers.** Everything you enter stays on your device. When you create your vault, the app asks for a passphrase and encrypts the vault with it (AES-256-GCM). You can skip this, and the app then says plainly that your data stays unencrypted on this device.
 
 ## How it was built
 
@@ -32,7 +32,7 @@ then open `http://localhost:8080`.
 - `qrcode.js` – QR code generator (MIT, Kazuhiko Arase)
 - `manifest.webmanifest`, `icon-*.png` – so it installs like an app
 - `sw.js` – keeps the app working offline (caches only the app's own files)
-- `tests/` – unit tests for `core.js`
+- `core.test.js` – unit tests for `core.js`
 
 No build step, no dependencies, no CDNs. Scripts load only from the app's own files (CSP `script-src 'self'`).
 
@@ -51,7 +51,12 @@ The tests check every calculation in `core.js`. They need nothing installed.
 
 ## What leaves your device
 
-Only requests for public prices (CoinGecko): crypto, and gold/silver through tokenized PAXG/KAG. CoinGecko sees your IP and which prices are asked for, never your amounts or holdings. Use Tor or a VPN to hide even that. To route prices through your own proxy, add its address to the `connect-src` of the Content-Security-Policy in `index.html`, then run once in the browser console:
+Only requests for public prices (CoinGecko): crypto, and gold/silver through tokenized PAXG/KAG. Never your amounts.
+
+- Every price request also asks for the same fixed list of 100 popular coins, sorted, so the request does not show which coins you hold. A coin outside that list is still visible in the request.
+- When you search for a coin to add, the search text goes to CoinGecko too.
+- CoinGecko sees your IP. Use Tor or a VPN to hide it.
+- **Settings → Live prices → Off** stops all requests. You then enter prices yourself, and coin search uses a built-in list. To route prices through your own proxy, add its address to the `connect-src` of the Content-Security-Policy in `index.html`, then run once in the browser console:
 
     localStorage.setItem('vault.api', 'https://your-proxy.example/api/v3')
 

@@ -8,21 +8,22 @@ This file is for anyone reviewing the code. A focused review takes about 2–4 h
 
 | Data | Where | Protection |
 |---|---|---|
-| Portfolios, assets, income, expenses | `localStorage` (`vault.v1`) | Plain JSON until the user sets a passphrase |
-| Encrypted vault (after a passphrase is set) | `localStorage` (`vault.enc.v1`) | AES-256-GCM, key from PBKDF2-SHA256, 310,000 iterations, random 16-byte salt, random 12-byte IV per save |
+| Portfolios, assets, income, expenses | `localStorage` (`vault.v1`) | Plain JSON only if the user skips the passphrase at first open (or removes it later) |
+| Encrypted vault (after a passphrase is set) | `localStorage` (`vault.enc.v1`) | AES-256-GCM, key from PBKDF2-SHA256, 600,000 iterations (older 310,000 vaults open and are re-encrypted at 600,000 on unlock), random 16-byte salt, random 12-byte IV per save. The iteration count is stored in the blob (`it`) |
 | Price cache | `localStorage` (`vault.prices.v1`) | Public data only, not written while encrypted |
 | UI state (view, nudges, last backup time) | `sessionStorage` / `localStorage` | No financial data |
 
 ## Network
 
 - The only outbound requests go to `https://api.coingecko.com/api/v3` for public prices (`/coins/markets`, `/search`, `/coins/{id}/market_chart`), with `credentials: 'omit'` and `referrerPolicy: 'no-referrer'`.
-- Requests contain coin ids only, never amounts.
+- Requests contain coin ids (and, for `/search`, the text the user types to find a coin), never amounts. `/coins/markets` always asks for a fixed list of 100 popular coins (`COVER`) plus the user's coins, sorted, in one request.
+- **Live prices: Off** (Settings) stops every request: no price refresh, no search, no history. Prices are entered by hand.
 - The Content-Security-Policy allows `connect-src` to CoinGecko only, and `script-src 'self'`: scripts run only from the app's own files (no inline scripts, no `eval`). Inline styles are still allowed.
 - No analytics, no fonts or scripts from CDNs, no cookies.
 
 ## Please check
 
-0. **Calculations** live in `core.js` as pure functions, with unit tests in `tests/` (`node --test`).
+0. **Calculations** live in `core.js` as pure functions, with unit tests in `core.test.js` (`node --test`).
 
 1. **Crypto**: `derive()`, `encO()`, `decO()`. Is the IV unique per encryption? Is the key non-extractable? Is the iteration count reasonable?
 2. **Lock and unlock**: `lock()`, `unlock()`. After locking, is anything readable in memory or storage without the passphrase?
@@ -34,8 +35,8 @@ This file is for anyone reviewing the code. A focused review takes about 2–4 h
 
 ## Known limits
 
-- Without a passphrase, data is readable by anyone with access to the browser profile. The app nudges users to set one.
-- The price provider sees the user's IP address and which coins are priced. Users can use Tor or a VPN.
+- If the user skips the passphrase, data is readable by anyone with access to the browser profile. The app says so when skipping, and nudges later.
+- With live prices on, the price provider sees the user's IP address, and any held coin that is not in the cover list. Users can use Tor or a VPN, or turn live prices off.
 - Values for property, vehicles, watches and stocks are estimates from rates the user enters.
 
 ## Reporting

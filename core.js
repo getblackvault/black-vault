@@ -58,6 +58,12 @@ function countsFree(a){return a.fr!=null?!!a.fr:!(a.kind==='home'||a.kind==='veh
 function freeWealth(H){return H.tot-(H.al||[]).filter(a=>!countsFree(a)).reduce((s,a)=>s+a.usd,0)}
 /* years you could live on `wealth` spending `annual` a year */
 function freedomYears(wealth,annual){return annual>0&&wealth>0?wealth/annual:0}
+/* passive income: income that keeps coming if you stop working (rent, dividends, interest, staking) */
+function passiveMonthly(inc,eurRate){return incMonthly((inc||[]).filter(x=>x&&x.pas),eurRate)}
+/* yearly amount your wealth has to cover: expenses minus passive income, never below 0 */
+function netAnnual(expAnnual,passiveMo){return Math.max(0,(+expAnnual||0)-12*(+passiveMo||0))}
+/* years of freedom; Infinity when passive income covers all expenses */
+function freedomNet(wealth,expAnnual,passiveMo){if(!(expAnnual>0))return 0;const n=netAnnual(expAnnual,passiveMo);return n===0?Infinity:(wealth>0?wealth/n:0)}
 function splitYears(x){if(!isFinite(x)||x<=0)return{y:0,m:0};const y=Math.floor(x),m=Math.min(11,Math.floor((x-y)*12));return{y,m}}
 function realRate(rate,inf,real){return real?((1+rate/100)/(1+inf/100)-1)*100:+rate}
 /* wealth & free wealth after `years` at `rate`%/yr plus monthly savings (may be negative); never below 0 */
@@ -77,6 +83,6 @@ function pwStrength(pw){pw=String(pw||'');if(!pw)return{bits:0,score:0};
   return{bits:Math.round(bits),score:bits<28?0:bits<40?1:bits<55?2:bits<70?3:4}}
 
 const BVCore={DAY,YEAR,KINDS,STABLE,fvm,yearsSince,dayK,cashUsd,incMonthly,assetValue,holdings,txCheck,availAt,
-  countsFree,freeWealth,freedomYears,splitYears,realRate,scenarioAt,pwStrength};
+  countsFree,freeWealth,freedomYears,passiveMonthly,netAnnual,freedomNet,splitYears,realRate,scenarioAt,pwStrength};
 if(typeof module!=='undefined'&&module.exports)module.exports=BVCore;else root.BVCore=BVCore;
 })(typeof globalThis!=='undefined'?globalThis:this);
